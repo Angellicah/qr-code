@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subjects — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📚</span><span class="logo-text">CBC<strong>Scholar</strong></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span>🏠</span> Dashboard</a>
+      <a href="subjects.html" class="nav-item active"><span>📘</span> Subjects</a>
+      <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+      <a href="ai-tutor.html" class="nav-item"><span>🤖</span> AI Tutor</a>
+      <a href="progress.html" class="nav-item"><span>📊</span> My Progress</a>
+      <a href="projects.html" class="nav-item"><span>🛠️</span> Projects</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item"><span>🚪</span> Log out</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-greeting">
+        <h1>My Subjects</h1>
+        <p>Grade 5 — CBC Curriculum</p>
+      </div>
+      <div class="topbar-right">
+        <div class="token-display"><span>🪙</span><span>340</span></div>
+        <div class="avatar-btn">A</div>
+      </div>
+    </header>
+
+    <div class="app-content">
+
+      <!-- GRADE SELECTOR -->
+      <div class="grade-selector">
+        <span class="gs-label">Your grade:</span>
+        <div class="gs-pills">
+          <button class="gs-pill">G1</button><button class="gs-pill">G2</button>
+          <button class="gs-pill">G3</button><button class="gs-pill">G4</button>
+          <button class="gs-pill active">G5</button><button class="gs-pill locked">G6 🔒</button>
+          <button class="gs-pill locked">G7 🔒</button><button class="gs-pill locked">G8 🔒</button>
+        </div>
+      </div>
+
+      <!-- SUBJECTS GRID -->
+      <div class="subjects-app-grid">
+
+        <a href="lesson.html" class="subject-app-card">
+          <div class="sac-header purple-grad">
+            <span class="sac-emoji">🔢</span>
+            <div class="sac-pct">60%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">Mathematics</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:60%;background:#6C3CE1"></div></div>
+            <div class="sac-meta">5 of 8 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Quizzes</span>
+              <span class="sac-tag">Audio</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="lesson-science.html" class="subject-app-card">
+          <div class="sac-header teal-grad">
+            <span class="sac-emoji">🔬</span>
+            <div class="sac-pct">80%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">Science & Technology</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:80%;background:#0EA5A0"></div></div>
+            <div class="sac-meta">7 of 9 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Quizzes</span>
+              <span class="sac-tag">Projects</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="lesson-english.html" class="subject-app-card">
+          <div class="sac-header coral-grad">
+            <span class="sac-emoji">📖</span>
+            <div class="sac-pct">45%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">English</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:45%;background:#EF4444"></div></div>
+            <div class="sac-meta">3 of 7 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Quizzes</span>
+              <span class="sac-tag">Audio</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="lesson-kiswahili.html" class="subject-app-card">
+          <div class="sac-header amber-grad">
+            <span class="sac-emoji">🇰🇪</span>
+            <div class="sac-pct">70%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">Kiswahili</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:70%;background:#F59E0B"></div></div>
+            <div class="sac-meta">5 of 7 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Quizzes</span>
+              <span class="sac-tag">Audio</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="lesson-social.html" class="subject-app-card">
+          <div class="sac-header blue-grad">
+            <span class="sac-emoji">🌍</span>
+            <div class="sac-pct">30%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">Social Studies</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:30%;background:#3B82F6"></div></div>
+            <div class="sac-meta">2 of 6 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Quizzes</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="lesson-cre.html" class="subject-app-card">
+          <div class="sac-header green-grad">
+            <span class="sac-emoji">✝️</span>
+            <div class="sac-pct">55%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">CRE / IRE</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:55%;background:#10B981"></div></div>
+            <div class="sac-meta">4 of 6 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Quizzes</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="lesson-creative.html" class="subject-app-card">
+          <div class="sac-header pink-grad">
+            <span class="sac-emoji">🎨</span>
+            <div class="sac-pct">20%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">Creative Arts</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:20%;background:#EC4899"></div></div>
+            <div class="sac-meta">1 of 5 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Projects</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="lesson-pe.html" class="subject-app-card">
+          <div class="sac-header lime-grad">
+            <span class="sac-emoji">💪</span>
+            <div class="sac-pct">90%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">PE & Health</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:90%;background:#84CC16"></div></div>
+            <div class="sac-meta">8 of 9 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Quizzes</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="lesson-agriculture.html" class="subject-app-card">
+          <div class="sac-header earthy-grad">
+            <span class="sac-emoji">🌱</span>
+            <div class="sac-pct">10%</div>
+          </div>
+          <div class="sac-body">
+            <div class="sac-title">Agriculture</div>
+            <div class="sac-bar"><div class="sac-fill" style="width:10%;background:#92400E"></div></div>
+            <div class="sac-meta">1 of 8 topics done</div>
+            <div class="sac-tags">
+              <span class="sac-tag">Notes</span>
+              <span class="sac-tag">Projects</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

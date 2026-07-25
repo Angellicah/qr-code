@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📚</span><span class="logo-text">CBC<strong>Scholar</strong></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span>🏠</span> Dashboard</a>
+      <a href="subjects.html" class="nav-item"><span>📘</span> Subjects</a>
+      <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+      <a href="ai-tutor.html" class="nav-item"><span>🤖</span> AI Tutor</a>
+      <a href="progress.html" class="nav-item"><span>📊</span> My Progress</a>
+      <a href="projects.html" class="nav-item active"><span>🛠️</span> Projects</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item"><span>🚪</span> Log out</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-greeting">
+        <h1>Projects 🛠️</h1>
+        <p>Step-by-step CBC project guides</p>
+      </div>
+      <div class="topbar-right">
+        <div class="token-display"><span>🪙</span><span>340</span></div>
+        <div class="avatar-btn">A</div>
+      </div>
+    </header>
+
+    <div class="app-content">
+
+      <div class="projects-grid" id="projectsList">
+
+        <div class="project-card" onclick="openProject('plant')">
+          <div class="proj-header green-bg-grad">
+            <span class="proj-emoji">🌱</span>
+            <span class="proj-subject-badge">Agriculture · Grade 5</span>
+          </div>
+          <div class="proj-body">
+            <h3>Growing a Bean Plant</h3>
+            <p>Learn how to plant, water, and care for a bean plant. Observe and record its growth over 2 weeks.</p>
+            <div class="proj-meta">
+              <span>📋 6 steps</span>
+              <span>⏱ 2 weeks</span>
+              <span>🪙 +150 tokens</span>
+            </div>
+            <button class="btn-start-project">Start project →</button>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('volcano')">
+          <div class="proj-header orange-bg-grad">
+            <span class="proj-emoji">🌋</span>
+            <span class="proj-subject-badge">Science · Grade 5</span>
+          </div>
+          <div class="proj-body">
+            <h3>Making a Volcano</h3>
+            <p>Build a model volcano and make it erupt using baking soda and vinegar. Learn about chemical reactions!</p>
+            <div class="proj-meta">
+              <span>📋 7 steps</span>
+              <span>⏱ 1 day</span>
+              <span>🪙 +120 tokens</span>
+            </div>
+            <button class="btn-start-project">Start project →</button>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('newspaper')">
+          <div class="proj-header blue-bg-grad">
+            <span class="proj-emoji">📰</span>
+            <span class="proj-subject-badge">English · Grade 5</span>
+          </div>
+          <div class="proj-body">
+            <h3>Create a Mini Newspaper</h3>
+            <p>Write, design, and publish your own one-page school newspaper with headlines, articles, and pictures.</p>
+            <div class="proj-meta">
+              <span>📋 5 steps</span>
+              <span>⏱ 3 days</span>
+              <span>🪙 +100 tokens</span>
+            </div>
+            <button class="btn-start-project">Start project →</button>
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('budget')">
+          <div class="proj-header purple-bg-grad">
+            <span class="proj-emoji">💰</span>
+            <span class="proj-subject-badge">Mathematics · Grade 5</span>
+          </div>
+          <div class="proj-body">
+            <h3>Family Budget Tracker</h3>
+            <p>Create a simple weekly budget for a family. Practice addition, subtraction and fractions in real life!</p>
+            <div class="proj-meta">
+              <span>📋 4 steps</span>
+              <span>⏱ 1 week</span>
+              <span>🪙 +100 tokens</span>
+            </div>
+            <button class="btn-start-project">Start project →</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PROJECT DETAIL VIEW (hidden by default) -->
+      <div id="projectDetail" style="display:none">
+        <div class="project-detail-card">
+          <button onclick="closeProject()" class="back-btn">← Back to projects</button>
+          <div class="pd-header">
+            <span id="pdEmoji" class="pd-emoji">🌱</span>
+            <div>
+              <h2 id="pdTitle">Growing a Bean Plant</h2>
+              <p id="pdSubject">Agriculture · Grade 5 · +150 tokens on completion</p>
+            </div>
+          </div>
+
+          <div id="pdSteps" class="pd-steps"></div>
+
+          <div class="pd-complete">
+            <button class="btn-primary-app" onclick="completeProject()">
+              ✅ Mark project complete (+150 🪙)
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>

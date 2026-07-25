@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — CBC Scholar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">CBC<strong>Scholar</strong></span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span>📚</span>
+        CBC<strong>Scholar</strong>
+      </div>
+      <h1 class="auth-title">Create your free account</h1>
+      <p class="auth-sub">Start learning all CBC subjects today. No credit card needed.</p>
+
+      <form id="signupForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="fullName">Full name</label>
+          <input class="form-input" type="text" id="fullName" name="fullName" placeholder="e.g. Amara Wanjiku" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email address or phone</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="email@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Select your grade</label>
+          <input type="hidden" id="gradeInput" name="grade" value="Grade 5" />
+          <div class="grade-grid-select">
+            <button type="button" class="grade-select-btn" data-grade="Grade 1">G1</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 2">G2</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 3">G3</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 4">G4</button>
+            <button type="button" class="grade-select-btn active" data-grade="Grade 5">G5</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 6">G6</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 7">G7</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 8">G8</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 9">G9</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 10">G10</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 11">G11</button>
+            <button type="button" class="grade-select-btn" data-grade="Grade 12">G12</button>
+          </div>
+          <p class="input-hint">You can change this later in settings.</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-input" type="password" id="password" name="password" placeholder="Create a strong password" required />
+          <p class="input-hint">At least 8 characters.</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="role">I am a</label>
+          <select class="form-select" id="role" name="role">
+            <option value="student">Student 🎒</option>
+            <option value="parent">Parent / Guardian 👨‍👩‍👧</option>
+            <option value="teacher">Teacher 👩‍🏫</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-auth">Create free account 🚀</button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account? <a href="login.html">Log in here</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

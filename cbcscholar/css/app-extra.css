@@ -1,0 +1,88 @@
+/* ============================================
+   GRADE SWITCHER & SUBJECTS — Extra Styles
+   Add this at the BOTTOM of your app.css file
+   ============================================ */
+
+.grade-switcher-box {
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.gsb-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9CA3AF;
+  margin-bottom: 16px;
+}
+.gsb-bands {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.gsb-band-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.gsb-pills { display: flex; flex-direction: column; gap: 6px; }
+.gsb-pill {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #E5E7EB;
+  background: #F9FAFB;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6B7280;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+  text-align: left;
+}
+.gsb-pill:hover:not(.locked) { border-color: #6C3CE1; color: #6C3CE1; background: #F5F3FF; }
+.gsb-pill.active { background: #6C3CE1; border-color: #6C3CE1; color: #fff; font-weight: 700; }
+.gsb-pill.locked { opacity: 0.4; cursor: not-allowed; }
+.gsb-pill.completed { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+
+.grade-info-banner {
+  background: linear-gradient(135deg, #2D1B69, #6C3CE1);
+  border-radius: 14px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  color: #fff;
+}
+.gib-grade { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; }
+.gib-stage { font-size: 0.8rem; opacity: 0.8; margin-top: 2px; }
+.gib-right { background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+
+.grad-purple { background: linear-gradient(135deg,#6C3CE1,#2D1B69); }
+.grad-teal   { background: linear-gradient(135deg,#0EA5A0,#065F46); }
+.grad-coral  { background: linear-gradient(135deg,#EF4444,#991B1B); }
+.grad-amber  { background: linear-gradient(135deg,#F59E0B,#92400E); }
+.grad-blue   { background: linear-gradient(135deg,#3B82F6,#1E3A8A); }
+.grad-green  { background: linear-gradient(135deg,#10B981,#065F46); }
+.grad-pink   { background: linear-gradient(135deg,#EC4899,#831843); }
+.grad-lime   { background: linear-gradient(135deg,#84CC16,#365314); }
+.grad-earth  { background: linear-gradient(135deg,#D97706,#78350F); }
+.grad-indigo { background: linear-gradient(135deg,#6366F1,#312E81); }
+.grad-rose   { background: linear-gradient(135deg,#F43F5E,#881337); }
+.grad-sky    { background: linear-gradient(135deg,#0EA5E9,#0C4A6E); }
+.grad-orange { background: linear-gradient(135deg,#F97316,#7C2D12); }
+.grad-violet { background: linear-gradient(135deg,#8B5CF6,#4C1D95); }
+
+@media (max-width: 900px) {
+  .gsb-bands { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 600px) {
+  .gsb-bands { grid-template-columns: 1fr 1fr; }
+  .gsb-pill { font-size:0.75rem; padding:7px 10px; }
+}

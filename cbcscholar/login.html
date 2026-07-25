@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body{background:linear-gradient(135deg,#F5F3FF 0%,#EFF6FF 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 20px 40px;font-family:'Plus Jakarta Sans',sans-serif}
+    .auth-wrap{width:100%;max-width:440px}
+    .auth-logo{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:#2D1B69;margin-bottom:28px}
+    .auth-logo strong{color:#6C3CE1}
+    .auth-card{background:#fff;border:1.5px solid #E5E7EB;border-radius:24px;padding:36px 32px;box-shadow:0 20px 60px rgba(45,27,105,0.12)}
+    .auth-title{font-family:'Sora',sans-serif;font-size:1.5rem;font-weight:800;color:#2D1B69;text-align:center;margin-bottom:6px}
+    .auth-sub{font-size:.88rem;color:#6B7280;text-align:center;margin-bottom:28px}
+    .form-lbl{display:block;font-size:.84rem;font-weight:600;color:#374151;margin-bottom:6px}
+    .form-inp{width:100%;padding:12px 16px;border:1.5px solid #E5E7EB;border-radius:12px;font-size:.94rem;font-family:inherit;color:#374151;outline:none;transition:border-color .2s,box-shadow .2s;box-sizing:border-box}
+    .form-inp:focus{border-color:#6C3CE1;box-shadow:0 0 0 3px rgba(108,60,225,.1)}
+    .form-group{margin-bottom:18px}
+    .forgot{float:right;font-size:.78rem;color:#6C3CE1;font-weight:600;cursor:pointer;text-decoration:none}
+    .forgot:hover{text-decoration:underline}
+    .btn-main{width:100%;padding:14px;background:#6C3CE1;color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;margin-top:4px}
+    .btn-main:hover{background:#2D1B69;transform:translateY(-1px)}
+    .divider{display:flex;align-items:center;gap:12px;margin:20px 0}
+    .divider span{font-size:.8rem;color:#9CA3AF}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:#E5E7EB}
+    .social-btns{display:flex;flex-direction:column;gap:10px}
+    .social-btn{width:100%;padding:12px 16px;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;color:#374151}
+    .social-btn:hover{border-color:#6C3CE1;background:#F5F3FF}
+    .social-btn img{width:20px;height:20px}
+    .auth-switch{text-align:center;font-size:.88rem;color:#6B7280;margin-top:20px}
+    .auth-switch a{color:#6C3CE1;font-weight:600;cursor:pointer}
+    .auth-switch a:hover{text-decoration:underline}
+    /* Phone modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:500;padding:20px}
+    .modal-box{background:#fff;border-radius:20px;padding:32px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+    .modal-title{font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:800;color:#2D1B69;margin-bottom:6px}
+    .modal-sub{font-size:.85rem;color:#6B7280;margin-bottom:20px}
+    .phone-inp-wrap{display:flex;gap:8px;margin-bottom:16px}
+    .country-code{padding:12px 10px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:.9rem;font-weight:600;color:#374151;font-family:inherit;background:#F9FAFB;flex-shrink:0}
+    .phone-inp{flex:1;padding:12px 14px;border:1.5px solid #E5E7EB;border-radius:10px;font-size:.94rem;font-family:inherit;color:#374151;outline:none;transition:border-color .2s}
+    .phone-inp:focus{border-color:#6C3CE1;box-shadow:0 0 0 3px rgba(108,60,225,.1)}
+    .otp-row{display:flex;gap:8px;margin-bottom:16px}
+    .otp-inp{flex:1;padding:14px 0;text-align:center;border:1.5px solid #E5E7EB;border-radius:10px;font-size:1.2rem;font-weight:700;font-family:inherit;color:#2D1B69;outline:none;transition:border-color .2s;width:100%}
+    .otp-inp:focus{border-color:#6C3CE1;box-shadow:0 0 0 3px rgba(108,60,225,.1)}
+    .btn-modal{width:100%;padding:12px;background:#6C3CE1;color:#fff;border:none;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+    .btn-modal:hover{background:#2D1B69}
+    .btn-modal-ghost{width:100%;padding:10px;background:none;border:1.5px solid #E5E7EB;border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;color:#6B7280;margin-top:8px;transition:all .2s}
+    .btn-modal-ghost:hover{border-color:#6C3CE1;color:#6C3CE1}
+    .step{display:none}
+    .step.active{display:block}
+    .success-tick{font-size:3rem;text-align:center;margin-bottom:14px}
+    .error-msg{color:#EF4444;font-size:.82rem;margin-top:4px;display:none}
+    .loading-dots{display:inline-flex;gap:4px}
+    .loading-dots span{width:7px;height:7px;background:#fff;border-radius:50%;animation:ldot .9s infinite}
+    .loading-dots span:nth-child(2){animation-delay:.2s}
+    .loading-dots span:nth-child(3){animation-delay:.4s}
+    @keyframes ldot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+  </style>
+</head>
+<body>
+
+  <!-- MAIN LOGIN CARD -->
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <span>📚</span>CBC<strong>Scholar</strong>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-title">Welcome back! 👋</div>
+      <div class="auth-sub">Log in to continue your learning journey.</div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-lbl">Email address</label>
+          <input class="form-inp" type="email" id="emailInput" placeholder="you@example.com" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-lbl">
+            Password
+            <a class="forgot" href="#" onclick="forgotPassword()">Forgot password?</a>
+          </label>
+          <input class="form-inp" type="password" id="passwordInput" placeholder="Your password" required/>
+        </div>
+        <button type="submit" class="btn-main" id="loginBtn">Log in →</button>
+      </form>
+
+      <div class="divider"><span>or continue with</span></div>
+
+      <div class="social-btns">
+        <button class="social-btn" onclick="loginWithGoogle()">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <button class="social-btn" onclick="openPhoneModal()">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" fill="#6C3CE1"/></svg>
+          Continue with phone number
+        </button>
+      </div>
+
+      <div class="auth-switch">
+        Don't have an account? <a href="signup.html">Sign up free</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHONE LOGIN MODAL -->
+  <div class="modal-overlay" id="phoneModal" style="display:none">
+    <div class="modal-box">
+
+      <!-- Step 1: Enter phone number -->
+      <div class="step active" id="step1">
+        <div class="modal-title">📱 Enter your number</div>
+        <div class="modal-sub">We'll send a verification code to your phone.</div>
+        <div class="phone-inp-wrap">
+          <select class="country-code" id="countryCode">
+            <option value="+254">🇰🇪 +254</option>
+            <option value="+255">🇹🇿 +255</option>
+            <option value="+256">🇺🇬 +256</option>
+            <option value="+250">🇷🇼 +250</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+          </select>
+          <input class="phone-inp" type="tel" id="phoneNumber" placeholder="0712 345 678" maxlength="12"/>
+        </div>
+        <div class="error-msg" id="phoneError">Please enter a valid phone number.</div>
+        <button class="btn-modal" id="sendOtpBtn" onclick="sendOTP()">Send verification code</button>
+        <button class="btn-modal-ghost" onclick="closePhoneModal()">Cancel</button>
+      </div>
+
+      <!-- Step 2: Enter OTP -->
+      <div class="step" id="step2">
+        <div class="modal-title">🔐 Enter the code</div>
+        <div class="modal-sub" id="otpSentMsg">Code sent to your number.</div>
+        <div class="otp-row">
+          <input class="otp-inp" type="text" maxlength="1" id="otp1" oninput="otpNext(this,'otp2')"/>
+          <input class="otp-inp" type="text" maxlength="1" id="otp2" oninput="otpNext(this,'otp3')"/>
+          <input class="otp-inp" type="text" maxlength="1" id="otp3" oninput="otpNext(this,'otp4')"/>
+          <input class="otp-inp" type="text" maxlength="1" id="otp4" oninput="otpNext(this,'otp5')"/>
+          <input class="otp-inp" type="text" maxlength="1" id="otp5" oninput="otpNext(this,'otp6')"/>
+          <input class="otp-inp" type="text" maxlength="1" id="otp6" oninput="verifyOTP()"/>
+        </div>
+        <div class="error-msg" id="otpError">Invalid code. Please try again.</div>
+        <button class="btn-modal" id="verifyBtn" onclick="verifyOTP()">Verify & log in</button>
+        <button class="btn-modal-ghost" onclick="goBackToStep1()">← Change number</button>
+        <p style="text-align:center;font-size:.78rem;color:#9CA3AF;margin-top:12px">Didn't receive it? <span style="color:#6C3CE1;cursor:pointer;font-weight:600" onclick="resendOTP()">Resend code</span></p>
+      </div>
+
+      <!-- Step 3: Success -->
+      <div class="step" id="step3">
+        <div class="success-tick">✅</div>
+        <div class="modal-title" style="text-align:center">Verified!</div>
+        <div class="modal-sub" style="text-align:center">Logging you in...</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div class="modal-overlay" id="forgotModal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-title">🔑 Reset Password</div>
+      <div class="modal-sub">Enter your email and we'll send you a reset link.</div>
+      <div style="margin-bottom:14px">
+        <input class="form-inp" type="email" id="resetEmail" placeholder="your@email.com"/>
+      </div>
+      <button class="btn-modal" onclick="sendReset()">Send reset link</button>
+      <button class="btn-modal-ghost" onclick="closeForgotModal()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+  // ---- EMAIL LOGIN ----
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var btn = document.getElementById('loginBtn');
+    btn.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span>';
+    btn.disabled = true;
+    setTimeout(function() {
+      sessionStorage.setItem('cbcUser', JSON.stringify({
+        name: 'Amara',
+        email: document.getElementById('emailInput').value,
+        grade: parseInt(sessionStorage.getItem('cbcGrade') || 5)
+      }));
+      window.location.href = 'dashboard.html';
+    }, 1200);
+  });
+
+  // ---- GOOGLE LOGIN ----
+  function loginWithGoogle() {
+    // Use Google Identity Services (works on mobile — shows Google account picker)
+    var clientId = 'YOUR_GOOGLE_CLIENT_ID'; // Replace with real client ID from console.cloud.google.com
+    var redirectUri = encodeURIComponent(window.location.origin + '/dashboard.html');
+    var scope = encodeURIComponent('openid email profile');
+    var googleUrl = 'https://accounts.google.com/o/oauth2/v2/auth'
+      + '?client_id=' + clientId
+      + '&redirect_uri=' + redirectUri
+      + '&response_type=token'
+      + '&scope=' + scope
+      + '&prompt=select_account';
+    // Demo mode: simulate Google login
+    var btn = document.querySelector('.social-btn');
+    btn.innerHTML = '<span class="loading-dots"><span></span><span></span><span></span></span> Connecting to Google...';
+    setTimeout(function() {
+      // In production replace with real OAuth flow above
+      sessionStorage.setItem('cbcUser', JSON.stringify({
+        name: 'Google User',
+        email: 'user@gmail.com',
+        grade: parseInt(sessionStorage.getItem('cbcGrade') || 5),
+        loginMethod: 'google'
+      }));
+      window.location.href = 'dashboard.html';
+    }, 1500);
+  }
+
+  // ---- PHONE MODAL ----
+  function openPhoneModal() {
+    document.getElementById('phoneModal').style.display = 'flex';
+    showStep('step1');
+    setTimeout(function(){ document.getElementById('phoneNumber').focus(); }, 100);
+  }
+  function closePhoneModal() {
+    document.getElementById('phoneModal').style.display = 'none';
+  }
+  function goBackToStep1() { showStep('step1'); }
+  function showStep(id) {
+    ['step1','step2','step3'].forEach(function(s){
+      document.getElementById(s).classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+  }
+
+  function sendOTP() {
+    var phone = document.getElementById('phoneNumber').value.replace(/\s/g,'');
+    if (phone.length < 9) {
+      document.getElementById('phoneError').style.display = 'block';
+      return;
+    }
+    document.getElementById('phoneError').style.display = 'none';
+    var code = document.getElementById('countryCode').value;
+    var full = code + phone.replace(/^0/,'');
+    document.getElementById('sendOtpBtn').textContent = 'Sending...';
+    document.getElementById('sendOtpBtn').disabled = true;
+    setTimeout(function() {
+      document.getElementById('otpSentMsg').textContent = 'Code sent to ' + full + '. (Demo code: 1 2 3 4 5 6)';
+      showStep('step2');
+      document.getElementById('otp1').focus();
+    }, 1200);
+  }
+
+  function resendOTP() {
+    document.getElementById('otpSentMsg').textContent = 'New code sent! (Demo code: 1 2 3 4 5 6)';
+    ['otp1','otp2','otp3','otp4','otp5','otp6'].forEach(function(id){
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('otp1').focus();
+  }
+
+  function otpNext(current, nextId) {
+    if (current.value.length === 1) {
+      var next = document.getElementById(nextId);
+      if (next) next.focus();
+    }
+  }
+
+  function verifyOTP() {
+    var code = ['otp1','otp2','otp3','otp4','otp5','otp6']
+      .map(function(id){ return document.getElementById(id).value; }).join('');
+    if (code.length < 6) return;
+    // Demo: accept "123456" as valid
+    if (code === '123456') {
+      showStep('step3');
+      sessionStorage.setItem('cbcUser', JSON.stringify({
+        name: 'Phone User',
+        phone: document.getElementById('phoneNumber').value,
+        grade: parseInt(sessionStorage.getItem('cbcGrade') || 5),
+        loginMethod: 'phone'
+      }));
+      setTimeout(function(){ window.location.href = 'dashboard.html'; }, 1500);
+    } else {
+      document.getElementById('otpError').style.display = 'block';
+    }
+  }
+
+  // ---- FORGOT PASSWORD ----
+  function forgotPassword() {
+    document.getElementById('forgotModal').style.display = 'flex';
+  }
+  function closeForgotModal() {
+    document.getElementById('forgotModal').style.display = 'none';
+  }
+  function sendReset() {
+    var email = document.getElementById('resetEmail').value;
+    if (!email) return;
+    alert('✅ Reset link sent to ' + email + '! Check your inbox.');
+    closeForgotModal();
+  }
+
+  // Close modals on overlay click
+  document.getElementById('phoneModal').addEventListener('click', function(e){
+    if (e.target === this) closePhoneModal();
+  });
+  document.getElementById('forgotModal').addEventListener('click', function(e){
+    if (e.target === this) closeForgotModal();
+  });
+  </script>
+</body>
+</html>

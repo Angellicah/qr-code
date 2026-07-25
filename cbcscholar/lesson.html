@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lesson — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📚</span><span class="logo-text">CBC<strong>Scholar</strong></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span>🏠</span> Dashboard</a>
+      <a href="subjects.html" class="nav-item active"><span>📘</span> Subjects</a>
+      <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+      <a href="ai-tutor.html" class="nav-item"><span>🤖</span> AI Tutor</a>
+      <a href="progress.html" class="nav-item"><span>📊</span> My Progress</a>
+      <a href="projects.html" class="nav-item"><span>🛠️</span> Projects</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item"><span>🚪</span> Log out</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-greeting">
+        <h1 id="lessonTitle">Mathematics — Fractions</h1>
+        <p>Grade 5 · Topic 4 of 8</p>
+      </div>
+      <div class="topbar-right">
+        <div class="token-display"><span>🪙</span><span>340</span></div>
+        <div class="avatar-btn">A</div>
+      </div>
+    </header>
+
+    <div class="app-content">
+      <div class="lesson-layout">
+
+        <!-- TOPIC LIST SIDEBAR -->
+        <div class="topic-sidebar">
+          <div class="ts-header">Topics</div>
+          <div class="topic-list">
+            <div class="topic-item done"><span>✅</span> 1. What are numbers?</div>
+            <div class="topic-item done"><span>✅</span> 2. Place value</div>
+            <div class="topic-item done"><span>✅</span> 3. Addition & Subtraction</div>
+            <div class="topic-item active"><span>📖</span> 4. Fractions</div>
+            <div class="topic-item locked"><span>🔒</span> 5. Decimals</div>
+            <div class="topic-item locked"><span>🔒</span> 6. Multiplication</div>
+            <div class="topic-item locked"><span>🔒</span> 7. Division</div>
+            <div class="topic-item locked"><span>🔒</span> 8. Project: Measuring</div>
+          </div>
+        </div>
+
+        <!-- LESSON CONTENT -->
+        <div class="lesson-content">
+
+          <!-- AUDIO CONTROLS -->
+          <div class="audio-bar">
+            <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">
+              🔊 Listen to notes
+            </button>
+            <div class="audio-info" id="audioInfo" style="display:none">
+              <span id="audioStatus">▶ Playing...</span>
+              <button onclick="stopAudio()" class="audio-stop">⏹ Stop</button>
+            </div>
+          </div>
+
+          <!-- NOTES CONTENT -->
+          <div class="notes-card" id="notesContent">
+            <h2>📐 What are Fractions?</h2>
+
+            <div class="note-intro">
+              A <strong>fraction</strong> is a part of a whole. When you cut a chapati into equal pieces, each piece is a fraction of the whole chapati! 🫓
+            </div>
+
+            <h3>Parts of a Fraction</h3>
+            <p>A fraction has two parts:</p>
+            <div class="fraction-visual">
+              <div class="frac-box">
+                <div class="frac-num">1</div>
+                <div class="frac-line"></div>
+                <div class="frac-den">4</div>
+              </div>
+              <div class="frac-labels">
+                <div class="frac-label top">← Numerator (top number) — how many parts you have</div>
+                <div class="frac-label bot">← Denominator (bottom) — total equal parts</div>
+              </div>
+            </div>
+
+            <h3>Real-life Examples 🍕</h3>
+            <div class="examples-grid">
+              <div class="example-card">
+                <div class="ex-visual">🍕🍕🍕🍕</div>
+                <div class="ex-text">If a pizza has <strong>4 slices</strong> and you eat <strong>1</strong>, you ate <strong>¼</strong> of the pizza</div>
+              </div>
+              <div class="example-card">
+                <div class="ex-visual">🟩🟩🟩⬜⬜⬜</div>
+                <div class="ex-text">3 green squares out of 6 total = <strong>3/6 = ½</strong></div>
+              </div>
+            </div>
+
+            <h3>Types of Fractions</h3>
+            <div class="info-table">
+              <div class="info-row header-row-table">
+                <span>Type</span><span>Example</span><span>Meaning</span>
+              </div>
+              <div class="info-row">
+                <span>Proper fraction</span><span>¾</span><span>Numerator &lt; Denominator</span>
+              </div>
+              <div class="info-row">
+                <span>Improper fraction</span><span>5/3</span><span>Numerator &gt; Denominator</span>
+              </div>
+              <div class="info-row">
+                <span>Mixed number</span><span>1½</span><span>Whole number + fraction</span>
+              </div>
+            </div>
+
+            <div class="key-point">
+              💡 <strong>Remember:</strong> The denominator tells you how many <em>equal</em> parts the whole is divided into. Equal is very important!
+            </div>
+
+            <h3>Adding Fractions (same denominator)</h3>
+            <div class="formula-box">
+              ¼ + ¼ = 2/4 = ½
+              <div class="formula-note">When denominators are the same, just add the numerators!</div>
+            </div>
+
+            <div class="summary-box">
+              <h4>📝 Summary</h4>
+              <ul>
+                <li>A fraction is a part of a whole</li>
+                <li>The top number (numerator) = parts you have</li>
+                <li>The bottom number (denominator) = total equal parts</li>
+                <li>Proper fractions: top &lt; bottom</li>
+                <li>Improper fractions: top &gt; bottom</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- LESSON ACTIONS -->
+          <div class="lesson-actions">
+            <button class="btn-secondary" onclick="window.location.href='subjects.html'">← Back to subjects</button>
+            <button class="btn-primary-app" onclick="markDoneAndQuiz()">
+              ✅ Mark done &amp; take quiz (+50 🪙)
+            </button>
+            <a href="ai-tutor.html" class="btn-ask-ai">🤖 Ask AI Tutor</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETION MODAL -->
+  <div class="modal-overlay" id="completionModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-emoji">🎉</div>
+      <h2>Topic Complete!</h2>
+      <p>You've finished <strong>Fractions</strong>. Amazing work!</p>
+      <div class="modal-tokens">+50 🪙 tokens added to your account!</div>
+      <div class="modal-actions">
+        <button class="btn-primary-app" onclick="goToQuiz()">Take the quiz now →</button>
+        <button class="btn-secondary" onclick="closeModal()">Continue reading</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/lesson.js"></script>
+</body>
+</html>

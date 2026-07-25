@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBC Scholar — Kenya's Smartest Study App</title>
+  <meta name="description" content="The complete CBC curriculum learning platform for Kenyan students Grade 1–12. Notes, quizzes, AI tutor, and rewards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">CBC<strong>Scholar</strong></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#grades">Grades</a></li>
+        <li><a href="#subjects">Subjects</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#schools">For Schools</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-ghost">Log in</a>
+        <a href="signup.html" class="btn-primary-nav">Get started free</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Aligned to Kenya's CBC Curriculum — Grade 1 to 12
+        </div>
+        <h1 class="hero-title">
+          The smartest way<br/>for Kenyan students<br/>
+          <span class="hero-highlight">to study &amp; excel</span>
+        </h1>
+        <p class="hero-sub">
+          Notes, summaries, quizzes, AI tutoring, project guides and rewards — all built around the CBC curriculum. Every subject, every grade.
+        </p>
+        <div class="hero-cta">
+          <a href="signup.html" class="btn-hero-primary">Start learning free →</a>
+          <a href="#demo" class="btn-hero-ghost">
+            <span class="play-icon">▶</span> See how it works
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>12</strong><span>Grades covered</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>20+</strong><span>CBC subjects</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>AI</strong><span>Tutor built-in</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone-mockup">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="app-bar">
+                <span class="app-logo-sm">📚 CBC Scholar</span>
+                <span class="coins">🪙 340</span>
+              </div>
+              <div class="app-greeting">Good morning, Amara! 👋</div>
+              <div class="app-card-phone purple">
+                <div class="app-card-label">Continue studying</div>
+                <div class="app-card-title">Mathematics — Fractions</div>
+                <div class="app-prog-bar"><div class="app-prog-fill" style="width:58%"></div></div>
+                <div class="app-card-sub">Topic 4 of 8 · Grade 5</div>
+              </div>
+              <div class="app-subjects-row">
+                <div class="app-sub-pill">🔬 Science</div>
+                <div class="app-sub-pill">📖 English</div>
+                <div class="app-sub-pill">🇰🇪 Swahili</div>
+              </div>
+              <div class="app-quiz-preview">
+                <div class="quiz-q">❓ What is photosynthesis?</div>
+                <div class="quiz-opt correct-opt">✅ Plants making food using sunlight</div>
+                <div class="quiz-opt wrong-opt">○ A type of fertiliser</div>
+              </div>
+              <div class="app-bottom-bar">
+                <span>🏠</span><span>📘</span><span>🤖</span><span>🏆</span>
+              </div>
+            </div>
+          </div>
+          <div class="phone-glow"></div>
+        </div>
+        <div class="float-badge badge-top-right">
+          <span>🔥</span> 5-day streak!
+        </div>
+        <div class="float-badge badge-bottom-left">
+          <span>🪙</span> +50 tokens earned
+        </div>
+        <div class="float-badge badge-mid-left">
+          <span>🤖</span> AI Tutor online
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trusted">
+    <div class="container">
+      <p class="trusted-label">Trusted by students &amp; schools across Kenya</p>
+      <div class="trusted-logos">
+        <span>🏫 Nairobi Schools</span>
+        <span>🏫 Mombasa County</span>
+        <span>🏫 Kisumu Schools</span>
+        <span>🏫 Nakuru County</span>
+        <span>🏫 Eldoret Schools</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Everything students need</div>
+        <h2 class="section-title">Built for CBC. Built for Kenya.</h2>
+        <p class="section-sub">Every feature is designed around how Kenyan students actually learn — from primary all the way to senior secondary.</p>
+      </div>
+      <div class="features-grid">
+
+        <div class="feature-card card-large">
+          <div class="feat-icon-wrap purple-bg">🤖</div>
+          <h3>AI Tutor — always available</h3>
+          <p>Ask any question in plain language and get a clear, child-friendly answer instantly. The AI knows the CBC curriculum inside out.</p>
+          <div class="feat-chat-demo">
+            <div class="demo-bubble user-bubble">What is the water cycle? 💧</div>
+            <div class="demo-bubble ai-bubble">Great question! The water cycle is how water moves around Earth. It evaporates from oceans ☀️, forms clouds 🌥️, falls as rain 🌧️, and flows back to the ocean — forever!</div>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feat-icon-wrap teal-bg">🎯</div>
+          <h3>Smart quizzes &amp; trivia</h3>
+          <p>After every topic, test your understanding. Wrong answers? The correct answer appears with a full explanation — no student is left confused.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feat-icon-wrap amber-bg">🪙</div>
+          <h3>Tokens &amp; rewards</h3>
+          <p>Earn coins for completing topics, passing quizzes, and daily streaks. Gamified learning keeps students motivated every single day.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feat-icon-wrap green-bg">🔊</div>
+          <h3>Audio — notes read aloud</h3>
+          <p>Every note and summary can be read aloud. Perfect for auditory learners or students who want to listen on the go.</p>
+        </div>
+
+        <div class="feature-card card-large">
+          <div class="feat-icon-wrap coral-bg">🛠️</div>
+          <h3>Project tutorials with pictures</h3>
+          <p>CBC includes many hands-on projects. CBC Scholar provides illustrated step-by-step guides so students always know exactly what to do next.</p>
+          <div class="project-steps">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text">Gather materials: soil, seeds, small pot</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text">Fill pot with soil leaving 2cm from top</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text">Plant seed 1cm deep and water gently</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feat-icon-wrap blue-bg">📊</div>
+          <h3>Progress tracking</h3>
+          <p>Students and parents see exactly which topics are done, quiz scores, weekly study time, and overall grade completion percentage.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feat-icon-wrap pink-bg">🔔</div>
+          <h3>Daily study reminders</h3>
+          <p>"You haven't studied today — let's go!" Smart notifications build a daily study habit automatically.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feat-icon-wrap purple-bg">🎓</div>
+          <h3>Grade progression</h3>
+          <p>Complete all subjects in one grade to unlock the next. Structured progression ensures no gaps in learning.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="grades-section" id="grades">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow white-eye">Grade coverage</div>
+        <h2 class="section-title" style="color:#fff;">From Grade 1 to Grade 12</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,0.75);">Full CBC curriculum coverage across all four learning stages.</p>
+      </div>
+      <div class="grades-grid">
+        <div class="grade-band">
+          <div class="grade-band-label">Lower Primary</div>
+          <div class="grade-pills-row">
+            <div class="grade-pill-big">G1</div>
+            <div class="grade-pill-big">G2</div>
+            <div class="grade-pill-big">G3</div>
+          </div>
+          <p>Foundation literacy, numeracy, environmental activities, and creative arts.</p>
+        </div>
+        <div class="grade-band">
+          <div class="grade-band-label">Upper Primary</div>
+          <div class="grade-pills-row">
+            <div class="grade-pill-big">G4</div>
+            <div class="grade-pill-big">G5</div>
+            <div class="grade-pill-big">G6</div>
+          </div>
+          <p>Mathematics, science, social studies, English, Kiswahili, CRE/IRE, agriculture.</p>
+        </div>
+        <div class="grade-band">
+          <div class="grade-band-label">Junior Secondary</div>
+          <div class="grade-pills-row">
+            <div class="grade-pill-big">G7</div>
+            <div class="grade-pill-big">G8</div>
+            <div class="grade-pill-big">G9</div>
+          </div>
+          <p>Deeper specialisation, integrated science, business studies, pre-technical.</p>
+        </div>
+        <div class="grade-band">
+          <div class="grade-band-label">Senior Secondary</div>
+          <div class="grade-pills-row">
+            <div class="grade-pill-big">G10</div>
+            <div class="grade-pill-big">G11</div>
+            <div class="grade-pill-big">G12</div>
+          </div>
+          <p>Pathway electives, exam preparation, career guidance, advanced subjects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="subjects-section" id="subjects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">All CBC subjects</div>
+        <h2 class="section-title">Every subject, fully covered</h2>
+      </div>
+      <div class="subjects-grid">
+        <div class="subj-card"><span>🔢</span><strong>Mathematics</strong></div>
+        <div class="subj-card"><span>🔬</span><strong>Science &amp; Technology</strong></div>
+        <div class="subj-card"><span>📖</span><strong>English</strong></div>
+        <div class="subj-card"><span>🇰🇪</span><strong>Kiswahili</strong></div>
+        <div class="subj-card"><span>🌍</span><strong>Social Studies</strong></div>
+        <div class="subj-card"><span>✝️</span><strong>CRE / IRE</strong></div>
+        <div class="subj-card"><span>🎨</span><strong>Creative Arts</strong></div>
+        <div class="subj-card"><span>💪</span><strong>PE &amp; Health</strong></div>
+        <div class="subj-card"><span>🌱</span><strong>Agriculture</strong></div>
+        <div class="subj-card"><span>🏠</span><strong>Home Science</strong></div>
+        <div class="subj-card"><span>💻</span><strong>ICT</strong></div>
+        <div class="subj-card"><span>🎵</span><strong>Music</strong></div>
+        <div class="subj-card"><span>🧮</span><strong>Business Studies</strong></div>
+        <div class="subj-card"><span>🛠️</span><strong>Pre-Technical Studies</strong></div>
+        <div class="subj-card"><span>🗣️</span><strong>Indigenous Languages</strong></div>
+        <div class="subj-card"><span>⚗️</span><strong>Integrated Science</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Simple to use</div>
+        <h2 class="section-title">Up and learning in 3 minutes</h2>
+      </div>
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-circle">1</div>
+          <h4>Sign up free</h4>
+          <p>Create your account, pick your grade, and you're in. No credit card needed.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-circle">2</div>
+          <h4>Choose a subject</h4>
+          <p>Pick from all your CBC subjects. Read notes, listen to audio, or start a quiz.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-circle">3</div>
+          <h4>Learn &amp; earn</h4>
+          <p>Complete topics, earn tokens, unlock the next grade. Track progress daily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Simple pricing</div>
+        <h2 class="section-title">Affordable for every family</h2>
+        <p class="section-sub">No hidden costs. Cancel anytime.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Free</div>
+          <div class="price-amount">KSh 0<span>/month</span></div>
+          <p class="price-desc">Get started with the basics. Perfect for trying CBC Scholar.</p>
+          <ul class="price-features">
+            <li>✅ 2 subjects per grade</li>
+            <li>✅ 5 quizzes per week</li>
+            <li>✅ Basic AI tutor (10 questions/day)</li>
+            <li>✅ Progress tracking</li>
+            <li class="no">❌ Audio read-aloud</li>
+            <li class="no">❌ Project tutorials</li>
+            <li class="no">❌ Unlimited quizzes</li>
+          </ul>
+          <a href="signup.html" class="btn-price-outline">Start free</a>
+        </div>
+        <div class="price-card featured">
+          <div class="price-popular">Most Popular</div>
+          <div class="price-tier">Student</div>
+          <div class="price-amount">KSh 299<span>/month</span></div>
+          <p class="price-desc">Everything a student needs to excel in every CBC subject.</p>
+          <ul class="price-features">
+            <li>✅ All subjects, all grades</li>
+            <li>✅ Unlimited quizzes &amp; trivia</li>
+            <li>✅ Full AI tutor access</li>
+            <li>✅ Audio read-aloud</li>
+            <li>✅ All project tutorials</li>
+            <li>✅ Token rewards &amp; badges</li>
+            <li>✅ Daily study reminders</li>
+          </ul>
+          <a href="signup.html" class="btn-price-primary">Get Student plan</a>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Family</div>
+          <div class="price-amount">KSh 599<span>/month</span></div>
+          <p class="price-desc">Cover up to 4 children in one household across all grades.</p>
+          <ul class="price-features">
+            <li>✅ Up to 4 student accounts</li>
+            <li>✅ Parent dashboard</li>
+            <li>✅ All Student features</li>
+            <li>✅ Progress reports (PDF)</li>
+            <li>✅ Priority support</li>
+            <li>✅ Annual learning certificate</li>
+            <li>✅ Early access to new content</li>
+          </ul>
+          <a href="signup.html" class="btn-price-outline">Get Family plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="schools-section" id="schools">
+    <div class="container">
+      <div class="schools-inner">
+        <div class="schools-text">
+          <div class="section-eyebrow">For institutions</div>
+          <h2>Bring CBC Scholar to your entire school</h2>
+          <p>Give every student a personalised CBC study companion. Teachers get a dashboard to monitor progress, identify struggling students, and assign topics.</p>
+          <ul class="schools-benefits">
+            <li><span>📊</span> Teacher &amp; admin dashboard</li>
+            <li><span>👥</span> Bulk student account setup</li>
+            <li><span>📄</span> Detailed progress reports</li>
+            <li><span>🎓</span> Aligned to your school timetable</li>
+            <li><span>💬</span> Dedicated school support team</li>
+            <li><span>💰</span> From KSh 500/pupil/year</li>
+          </ul>
+          <a href="mailto:schools@cbcscholar.co.ke" class="btn-hero-primary" style="display:inline-block;margin-top:1.5rem;">Contact us for schools →</a>
+        </div>
+        <div class="schools-visual">
+          <div class="dashboard-mockup">
+            <div class="dash-header">
+              <strong>Class 5A — Teacher Dashboard</strong>
+              <span class="dash-badge">32 students</span>
+            </div>
+            <div class="dash-row header-row">
+              <span>Student</span><span>Grade</span><span>Progress</span><span>Last active</span>
+            </div>
+            <div class="dash-row">
+              <span>Amara W.</span><span>G5</span>
+              <div class="mini-bar"><div class="mini-fill" style="width:72%"></div></div>
+              <span class="green-text">Today</span>
+            </div>
+            <div class="dash-row">
+              <span>Brian O.</span><span>G5</span>
+              <div class="mini-bar"><div class="mini-fill" style="width:45%"></div></div>
+              <span class="amber-text">2 days ago</span>
+            </div>
+            <div class="dash-row">
+              <span>Cynthia M.</span><span>G5</span>
+              <div class="mini-bar"><div class="mini-fill" style="width:88%"></div></div>
+              <span class="green-text">Today</span>
+            </div>
+            <div class="dash-row">
+              <span>David K.</span><span>G5</span>
+              <div class="mini-bar"><div class="mini-fill danger-fill" style="width:18%"></div></div>
+              <span class="red-text">5 days ago</span>
+            </div>
+            <div class="dash-row">
+              <span>Esther N.</span><span>G5</span>
+              <div class="mini-bar"><div class="mini-fill" style="width:61%"></div></div>
+              <span class="green-text">Yesterday</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">What families say</div>
+        <h2 class="section-title">Students love CBC Scholar</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"My daughter went from struggling in Science to loving it. The AI tutor explains things better than I can! She earns tokens every day now."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MN</div>
+            <div><strong>Mary Njeri</strong><span>Parent · Nairobi</span></div>
+          </div>
+        </div>
+        <div class="testi-card featured-testi">
+          <div class="testi-stars">★★★★★</div>
+          <p>"As a teacher, this is what I've been waiting for. My students come to class having already studied. The progress dashboard saves me hours every week."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">TO</div>
+            <div><strong>Mr. Thomas Odhiambo</strong><span>Grade 6 Teacher · Kisumu</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"I love earning coins! When I finish a chapter I get tokens. My mum says if I reach 1000 coins she'll surprise me. I study every day now! 😄"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">BK</div>
+            <div><strong>Brian Kamau</strong><span>Grade 5 Student · Mombasa</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download-cta">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2>Start learning today — it's free</h2>
+          <p>Join thousands of Kenyan CBC students studying smarter. Available on web, Android, and iOS.</p>
+          <div class="cta-buttons">
+            <a href="signup.html" class="btn-hero-primary">Sign up free →</a>
+            <div class="store-badges">
+              <a href="#" class="store-btn">
+                <span>📱</span>
+                <div><small>Get it on</small><strong>Google Play</strong></div>
+              </a>
+              <a href="#" class="store-btn">
+                <span>🍎</span>
+                <div><small>Download on the</small><strong>App Store</strong></div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="cta-deco">
+          <div class="cta-emoji-float e1">🎓</div>
+          <div class="cta-emoji-float e2">🪙</div>
+          <div class="cta-emoji-float e3">📚</div>
+          <div class="cta-emoji-float e4">🏆</div>
+          <div class="cta-emoji-float e5">⭐</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-icon">📚</span>
+            <span class="logo-text">CBC<strong>Scholar</strong></span>
+          </a>
+          <p>Kenya's complete CBC curriculum learning platform for students Grade 1 to 12.</p>
+          <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter/X</a>
+            <a href="#">Instagram</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <strong>Product</strong>
+          <a href="#features">Features</a>
+          <a href="#grades">Grades</a>
+          <a href="#subjects">Subjects</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-col">
+          <strong>For Schools</strong>
+          <a href="#schools">School plans</a>
+          <a href="#">Teacher tools</a>
+          <a href="#">Demo request</a>
+          <a href="#">Contact sales</a>
+        </div>
+        <div class="footer-col">
+          <strong>Company</strong>
+          <a href="#">About us</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Terms of use</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 CBC Scholar. Made with ❤️ in Kenya.</span>
+        <span>Aligned to KICD CBC Curriculum</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

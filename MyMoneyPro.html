@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyMoney Pro — Personal Finance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+  <style>
+    :root {
+      --purple-dark: #1a0533;
+      --purple-mid: #3b0f6e;
+      --purple-main: #6c2bd9;
+      --purple-light: #9b59f5;
+      --purple-pale: #ede0ff;
+      --gold-main: #f0c040;
+      --gold-light: #fde98a;
+      --gold-dark: #b8860b;
+      --white: #ffffff;
+      --off-white: #faf8ff;
+      --text-main: #1a0533;
+      --text-muted: #7a6895;
+      --text-light: #b3a5c8;
+      --card-bg: #ffffff;
+      --card-border: #e8deff;
+      --surface: #f5f0ff;
+      --success: #1a9e6e;
+      --danger: #d84040;
+      --warning: #e89a20;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 28px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--text-main);min-height:100vh}
+
+    /* NAV */
+    nav{background:var(--purple-dark);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(108,43,217,.25)}
+    .nav-logo{display:flex;align-items:center;gap:10px}
+    .nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--gold-main),var(--gold-light));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+    .nav-logo-text{font-family:'Playfair Display',serif;font-size:20px;color:var(--white);letter-spacing:.3px}
+    .nav-logo-text span{color:var(--gold-main)}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .cur-tog{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:8px;padding:3px}
+    .cur-tog button{padding:4px 14px;font-size:12px;border-radius:6px;border:none;background:transparent;cursor:pointer;color:rgba(255,255,255,.7);font-family:'Inter',sans-serif;font-weight:500;transition:all .2s}
+    .cur-tog button.active{background:var(--gold-main);color:var(--purple-dark);font-weight:600}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,var(--purple-dark) 0%,var(--purple-mid) 60%,#4a1080 100%);padding:3rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(240,192,64,.15),transparent 70%);border-radius:50%}
+    .hero::after{content:'';position:absolute;bottom:-80px;left:-40px;width:250px;height:250px;background:radial-gradient(circle,rgba(155,89,245,.2),transparent 70%);border-radius:50%}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(240,192,64,.15);border:1px solid rgba(240,192,64,.3);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--gold-light);margin-bottom:1.25rem;letter-spacing:.5px;text-transform:uppercase}
+    .hero h1{font-family:'Playfair Display',serif;font-size:42px;color:var(--white);line-height:1.15;margin-bottom:.75rem}
+    .hero h1 span{color:var(--gold-main)}
+    .hero p{font-size:15px;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto 2rem;line-height:1.7}
+    .hero-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:700px;margin:0 auto;position:relative;z-index:1}
+    .hero-met{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-md);padding:1rem;backdrop-filter:blur(8px)}
+    .hero-met label{font-size:11px;color:rgba(255,255,255,.5);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+    .hero-met .hv{font-size:20px;font-weight:600;color:var(--white)}
+    .hero-met .hv.inc{color:#5ef0b0}
+    .hero-met .hv.exp{color:#ff8f7a}
+    .hero-met .hv.sav{color:var(--gold-main)}
+    .hero-met .hv.pos{color:#5ef0b0}
+    .hero-met .hv.neg{color:#ff8f7a}
+
+    /* MAIN */
+    .main{max-width:780px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+    /* TABS */
+    .tabs{display:flex;gap:8px;margin-bottom:1.5rem;background:var(--white);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:6px;flex-wrap:wrap}
+    .tab{flex:1;min-width:120px;padding:9px 12px;font-size:13px;font-weight:500;border-radius:var(--radius-md);border:none;background:transparent;cursor:pointer;color:var(--text-muted);display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;font-family:'Inter',sans-serif}
+    .tab i{font-size:15px}
+    .tab.active{background:linear-gradient(135deg,var(--purple-main),var(--purple-light));color:var(--white);box-shadow:0 4px 14px rgba(108,43,217,.35)}
+    .tab:hover:not(.active){background:var(--surface);color:var(--purple-main)}
+
+    /* CARDS */
+    .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.25rem;box-shadow:0 2px 12px rgba(108,43,217,.06)}
+    .card-title{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.1rem;display:flex;align-items:center;gap:6px}
+    .card-title i{font-size:14px;color:var(--purple-main)}
+
+    /* GOLD CARD */
+    .gold-card{background:linear-gradient(135deg,var(--purple-dark),var(--purple-mid));border:1px solid rgba(240,192,64,.25);color:var(--white)}
+    .gold-card .card-title{color:rgba(255,255,255,.6)}
+    .gold-card .card-title i{color:var(--gold-main)}
+
+    /* FORMS */
+    .form-grid{display:grid;gap:10px;align-items:end}
+    .form-grid-5{grid-template-columns:1fr 1fr 1fr 1fr auto}
+    .form-grid-3{grid-template-columns:1fr 1fr auto}
+    .form-grid-2{grid-template-columns:1fr auto}
+    .fg{display:flex;flex-direction:column;gap:5px}
+    .fg label{font-size:12px;font-weight:500;color:var(--text-muted)}
+    .fg input,.fg select{width:100%;padding:9px 12px;border:1.5px solid var(--card-border);border-radius:var(--radius-sm);font-size:13px;outline:none;background:var(--surface);color:var(--text-main);font-family:'Inter',sans-serif;transition:border-color .2s}
+    .fg input:focus,.fg select:focus{border-color:var(--purple-main);background:var(--white)}
+    .fg input::placeholder{color:var(--text-light)}
+
+    /* BUTTONS */
+    .btn{padding:9px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--card-border);background:var(--white);cursor:pointer;font-size:13px;font-weight:500;color:var(--text-main);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:all .2s;font-family:'Inter',sans-serif}
+    .btn:hover{background:var(--surface);border-color:var(--purple-light)}
+    .btn-primary{background:linear-gradient(135deg,var(--purple-main),var(--purple-light));border-color:transparent;color:var(--white);box-shadow:0 4px 14px rgba(108,43,217,.3)}
+    .btn-primary:hover{box-shadow:0 6px 20px rgba(108,43,217,.45);transform:translateY(-1px)}
+    .btn-gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold-main));border-color:transparent;color:var(--purple-dark);font-weight:600;box-shadow:0 4px 14px rgba(240,192,64,.3)}
+    .btn-gold:hover{box-shadow:0 6px 20px rgba(240,192,64,.45);transform:translateY(-1px)}
+
+    /* TRANSACTIONS */
+    .tx-list{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;padding-right:4px}
+    .tx-list::-webkit-scrollbar{width:4px}
+    .tx-list::-webkit-scrollbar-track{background:var(--surface)}
+    .tx-list::-webkit-scrollbar-thumb{background:var(--purple-pale);border-radius:4px}
+    .tx{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--surface);border-radius:var(--radius-md);border:1px solid transparent;transition:all .2s}
+    .tx:hover{border-color:var(--card-border);background:var(--white)}
+    .tx-l{display:flex;align-items:center;gap:11px}
+    .tx-avatar{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+    .tx-name{font-size:13px;font-weight:500;color:var(--text-main)}
+    .tx-sub{font-size:11px;color:var(--text-light);margin-top:1px}
+    .tx-r{display:flex;align-items:center;gap:10px}
+    .tx-amt{font-size:14px;font-weight:600}
+    .tx-del{background:none;border:none;cursor:pointer;color:var(--text-light);font-size:16px;padding:4px;border-radius:6px;transition:all .2s;display:flex;align-items:center}
+    .tx-del:hover{color:var(--danger);background:rgba(216,64,64,.08)}
+    .empty{font-size:13px;color:var(--text-light);text-align:center;padding:2.5rem 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .empty i{font-size:32px;color:var(--purple-pale)}
+
+    /* PROGRESS */
+    .prog-wrap{margin-bottom:1rem}
+    .prog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+    .prog-name{font-size:13px;font-weight:500;color:var(--text-main)}
+    .prog-vals{font-size:12px;color:var(--text-muted)}
+    .prog-bar{height:10px;background:var(--surface);border-radius:5px;overflow:hidden;border:1px solid var(--card-border)}
+    .prog-fill{height:100%;border-radius:5px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+    .prog-pct{font-size:11px;color:var(--text-light);margin-top:4px}
+
+    /* VAULT */
+    .vault-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.25rem}
+    .vault-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-md);padding:1rem}
+    .vault-stat label{font-size:11px;color:rgba(255,255,255,.5);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+    .vault-stat .vv{font-size:17px;font-weight:600;color:var(--gold-light)}
+
+    /* QUICK SAVE TIERS */
+    .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem}
+    .tier-card{background:var(--surface);border:1.5px solid var(--card-border);border-radius:var(--radius-md);padding:.875rem;text-align:center;cursor:pointer;transition:all .2s}
+    .tier-card:hover{border-color:var(--purple-main);background:var(--purple-pale);transform:translateY(-2px)}
+    .tier-card.selected{border-color:var(--gold-main);background:linear-gradient(135deg,rgba(240,192,64,.1),rgba(240,192,64,.05))}
+    .tier-amt{font-size:15px;font-weight:600;color:var(--purple-main)}
+    .tier-label{font-size:11px;color:var(--text-muted);margin-top:3px}
+    .tier-icon{font-size:20px;margin-bottom:4px}
+
+    /* MILESTONES */
+    .milestone{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--surface);border-radius:var(--radius-md);margin-bottom:8px;border:1.5px solid transparent;transition:all .3s}
+    .milestone.reached{background:linear-gradient(135deg,rgba(240,192,64,.08),rgba(108,43,217,.05));border-color:rgba(240,192,64,.3)}
+    .ms-icon{font-size:28px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--white);border-radius:12px;border:1px solid var(--card-border);flex-shrink:0}
+    .milestone.reached .ms-icon{background:linear-gradient(135deg,rgba(240,192,64,.15),rgba(240,192,64,.05));border-color:rgba(240,192,64,.4)}
+    .ms-name{font-size:13px;font-weight:600;color:var(--text-main)}
+    .ms-sub{font-size:11px;color:var(--text-muted);margin-top:2px}
+    .ms-badge{margin-left:auto;font-size:11px;padding:4px 12px;border-radius:20px;background:linear-gradient(135deg,var(--gold-dark),var(--gold-main));color:var(--purple-dark);font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:4px;flex-shrink:0}
+    .ms-locked{margin-left:auto;font-size:11px;color:var(--text-light);white-space:nowrap;flex-shrink:0}
+
+    /* QUOTE */
+    .quote-box{background:linear-gradient(135deg,var(--purple-dark),var(--purple-mid));border-radius:var(--radius-lg);padding:1.75rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+    .quote-box::before{content:'"';position:absolute;top:-10px;left:16px;font-family:'Playfair Display',serif;font-size:120px;color:rgba(240,192,64,.1);line-height:1}
+    .quote-text{font-family:'Playfair Display',serif;font-size:16px;color:var(--white);line-height:1.7;margin-bottom:10px;position:relative;z-index:1}
+    .quote-author{font-size:12px;color:var(--gold-light);font-weight:500;position:relative;z-index:1}
+    .quote-actions{display:flex;gap:8px;margin-bottom:1.25rem}
+
+    /* SPENDING CAT PILL */
+    .cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+    .cat-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;background:var(--surface);border:1px solid var(--card-border);color:var(--text-muted)}
+    .cat-pill-dot{width:8px;height:8px;border-radius:50%}
+    .cat-pill-del{background:none;border:none;cursor:pointer;color:var(--text-light);font-size:14px;padding:0;display:flex;align-items:center;margin-left:2px}
+    .cat-pill-del:hover{color:var(--danger)}
+
+    /* PIE LEGEND */
+    .pie-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    .pie-legend span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted)}
+    .pie-legend-dot{width:10px;height:10px;border-radius:3px}
+
+    /* MIN NOTE */
+    .min-note{font-size:12px;color:var(--purple-main);margin-top:8px;display:flex;align-items:center;gap:5px;font-weight:500}
+
+    /* SECTIONS */
+    .sec{display:none}
+    .sec.active{display:block}
+
+    /* DIVIDER */
+    .divider{height:1px;background:var(--card-border);margin:1.25rem 0}
+
+    /* INTEREST BADGE */
+    .interest-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(240,192,64,.12);border:1px solid rgba(240,192,64,.3);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--gold-dark);font-weight:600;margin-bottom:1rem}
+
+    /* RESPONSIVE */
+    @media(max-width:600px){
+      .form-grid-5{grid-template-columns:1fr 1fr}
+      .form-grid-5 .btn{grid-column:span 2}
+      .hero h1{font-size:28px}
+      .hero-metrics{grid-template-columns:repeat(2,1fr)}
+      .tabs{gap:4px}
+      .tab{font-size:12px;padding:8px 8px}
+      .vault-grid{grid-template-columns:repeat(2,1fr)}
+      .tier-grid{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">💰</div>
+    <span class="nav-logo-text">MyMoney<span>Pro</span></span>
+  </div>
+  <div class="nav-right">
+    <div class="cur-tog">
+      <button class="active" onclick="setCur('KES')">KES</button>
+      <button onclick="setCur('USD')">USD</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow"><i class="ti ti-crown"></i> Your royal finance command centre</div>
+  <h1>Track. Save. <span>Thrive.</span></h1>
+  <p>Take full control of your money — track every shilling, grow your savings, and hit milestones that matter to you.</p>
+  <div class="hero-metrics">
+    <div class="hero-met"><label>Total income</label><div class="hv inc" id="m-inc">KES 0</div></div>
+    <div class="hero-met"><label>Total expenses</label><div class="hv exp" id="m-exp">KES 0</div></div>
+    <div class="hero-met"><label>Savings vault</label><div class="hv sav" id="m-sav">KES 0</div></div>
+    <div class="hero-met"><label>Balance</label><div class="hv pos" id="m-bal">KES 0</div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('transactions')"><i class="ti ti-list-details"></i> Transactions</button>
+    <button class="tab" onclick="showTab('spending')"><i class="ti ti-wallet"></i> Spending</button>
+    <button class="tab" onclick="showTab('savings')"><i class="ti ti-piggy-bank"></i> Vault</button>
+    <button class="tab" onclick="showTab('motivation')"><i class="ti ti-trophy"></i> Milestones</button>
+  </div>
+
+  <!-- TRANSACTIONS -->
+  <div id="sec-transactions" class="sec active">
+    <div class="card">
+      <p class="card-title"><i class="ti ti-plus-circle"></i> Add transaction</p>
+      <div class="form-grid form-grid-5">
+        <div class="fg"><label>Description</label><input type="text" id="f-desc" placeholder="e.g. Salary, Groceries"/></div>
+        <div class="fg"><label>Amount</label><input type="number" id="f-amt" placeholder="100" min="100"/></div>
+        <div class="fg"><label>Category</label>
+          <select id="f-cat">
+            <option>Salary</option><option>Freelance</option><option>Food</option><option>Transport</option>
+            <option>Housing</option><option>Health</option><option>Hair</option><option>Nails</option>
+            <option>Vacation</option><option>Shopping</option><option>Entertainment</option><option>Savings</option><option>Other</option>
+          </select>
+        </div>
+        <div class="fg"><label>Type</label>
+          <select id="f-type"><option value="income">Income</option><option value="expense">Expense</option></select>
+        </div>
+        <button class="btn btn-primary" onclick="addTx()" style="margin-top:22px"><i class="ti ti-plus"></i> Add</button>
+      </div>
+      <p class="min-note"><i class="ti ti-info-circle"></i> Minimum amount: KES 100</p>
+    </div>
+
+    <div class="card">
+      <p class="card-title"><i class="ti ti-clock-hour-4"></i> Recent transactions</p>
+      <div class="tx-list" id="tx-list">
+        <div class="empty"><i class="ti ti-inbox"></i><span>No transactions yet — add your first one above!</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title"><i class="ti ti-chart-bar"></i> Income vs expenses</p>
+      <div style="position:relative;height:220px"><canvas id="barChart" role="img" aria-label="Bar chart comparing income and expenses">Income vs expenses comparison.</canvas></div>
+    </div>
+  </div>
+
+  <!-- SPENDING -->
+  <div id="sec-spending" class="sec">
+    <div class="card">
+      <p class="card-title"><i class="ti ti-folder-plus"></i> Add your own spending category</p>
+      <div class="form-grid form-grid-3">
+        <div class="fg"><label>Category name (e.g. Hair, Nails, Vacation, Rent)</label><input type="text" id="sc-name" placeholder="e.g. Hair"/></div>
+        <div class="fg"><label>Monthly target (min KES 100)</label><input type="number" id="sc-target" placeholder="1000" min="100"/></div>
+        <button class="btn btn-primary" onclick="addCat()" style="margin-top:22px"><i class="ti ti-plus"></i> Add</button>
+      </div>
+      <div class="cat-pills" id="cat-pills"></div>
+    </div>
+
+    <div class="card">
+      <p class="card-title"><i class="ti ti-target"></i> Spending targets vs actual</p>
+      <div id="alloc-list"><div class="empty"><i class="ti ti-chart-pie"></i><span>Add a spending category above to track it</span></div></div>
+    </div>
+
+    <div class="card">
+      <p class="card-title"><i class="ti ti-chart-donut"></i> Spending breakdown</p>
+      <div class="pie-legend" id="pie-legend"></div>
+      <div style="position:relative;height:220px"><canvas id="pieChart" role="img" aria-label="Pie chart of spending by category">Spending by category.</canvas></div>
+    </div>
+  </div>
+
+  <!-- SAVINGS VAULT -->
+  <div id="sec-savings" class="sec">
+    <div class="card gold-card">
+      <p class="card-title"><i class="ti ti-vault"></i> Your savings vault</p>
+      <div class="interest-badge"><i class="ti ti-trending-up"></i> 8% interest per year — your money grows while you sleep</div>
+      <div class="vault-grid">
+        <div class="vault-stat"><label>Total deposited</label><div class="vv" id="sv-total">KES 0</div></div>
+        <div class="vault-stat"><label>Interest earned</label><div class="vv" id="sv-interest">KES 0</div></div>
+        <div class="vault-stat"><label>Vault total value</label><div class="vv" id="sv-value">KES 0</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="card-title"><i class="ti ti-bolt"></i> Quick deposit — tap to save instantly</p>
+      <div class="tier-grid">
+        <div class="tier-card" onclick="quickSave(100)"><div class="tier-icon">🌱</div><div class="tier-amt">KES 100</div><div class="tier-label">Starter</div></div>
+        <div class="tier-card" onclick="quickSave(500)"><div class="tier-icon">⭐</div><div class="tier-amt">KES 500</div><div class="tier-label">Daily saver</div></div>
+        <div class="tier-card" onclick="quickSave(1000)"><div class="tier-icon">🔥</div><div class="tier-amt">KES 1,000</div><div class="tier-label">Weekly goal</div></div>
+        <div class="tier-card" onclick="quickSave(2000)"><div class="tier-icon">💪</div><div class="tier-amt">KES 2,000</div><div class="tier-label">Power saver</div></div>
+        <div class="tier-card" onclick="quickSave(5000)"><div class="tier-icon">🚀</div><div class="tier-amt">KES 5,000</div><div class="tier-label">Big mover</div></div>
+        <div class="tier-card" onclick="quickSave(10000)"><div class="tier-icon">👑</div><div class="tier-amt">KES 10,000</div><div class="tier-label">Champion</div></div>
+      </div>
+      <div class="divider"></div>
+      <p class="card-title"><i class="ti ti-pencil"></i> Or enter any amount</p>
+      <div class="form-grid form-grid-3">
+        <div class="fg"><label>Amount to deposit (min KES 100)</label><input type="number" id="dep-amt" placeholder="100" min="100"/></div>
+        <div class="fg"><label>How many months saving?</label><input type="number" id="dep-months" placeholder="12" min="1" value="12"/></div>
+        <button class="btn btn-gold" onclick="deposit()" style="margin-top:22px"><i class="ti ti-download"></i> Deposit</button>
+      </div>
+      <p class="min-note"><i class="ti ti-heart"></i> Every KES 100 counts — start small, grow big!</p>
+    </div>
+
+    <div class="card">
+      <p class="card-title"><i class="ti ti-target"></i> Savings goals</p>
+      <div class="form-grid form-grid-3" style="margin-bottom:1.25rem">
+        <div class="fg"><label>Goal name</label><input type="text" id="sg-name" placeholder="e.g. Emergency fund, iPhone, Vacation"/></div>
+        <div class="fg"><label>Target amount</label><input type="number" id="sg-target" placeholder="50000" min="100"/></div>
+        <button class="btn btn-primary" onclick="addGoal()" style="margin-top:22px"><i class="ti ti-flag"></i> Set goal</button>
+      </div>
+      <div id="goals-list"></div>
+    </div>
+
+    <div class="card">
+      <p class="card-title"><i class="ti ti-trending-up"></i> 12-month savings growth projection</p>
+      <div style="position:relative;height:220px"><canvas id="savChart" role="img" aria-label="Line chart showing savings growth over 12 months">Savings growth projection.</canvas></div>
+    </div>
+  </div>
+
+  <!-- MILESTONES -->
+  <div id="sec-motivation" class="sec">
+    <div class="quote-box">
+      <div class="quote-text" id="quote-text">"The secret of getting ahead is getting started."</div>
+      <div class="quote-author" id="quote-author">— Mark Twain</div>
+    </div>
+    <div class="quote-actions">
+      <button class="btn btn-primary" onclick="newQuote()"><i class="ti ti-refresh"></i> New quote</button>
+    </div>
+
+    <div class="card">
+      <p class="card-title"><i class="ti ti-trophy"></i> Savings milestones — starting from KES 100</p>
+      <div id="milestones-list"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  let cur = 'KES';
+  const RATE = 130;
+  const INTEREST = 0.08;
+  let txs = [
+    {id:1,desc:'Monthly salary',amt:85000,cat:'Salary',type:'income'},
+    {id:2,desc:'Groceries',amt:4500,cat:'Food',type:'expense'},
+    {id:3,desc:'Uber rides',amt:1200,cat:'Transport',type:'expense'},
+    {id:4,desc:'Freelance gig',amt:15000,cat:'Freelance',type:'income'},
+    {id:5,desc:'Rent',amt:18000,cat:'Housing',type:'expense'},
+    {id:6,desc:'Hair salon',amt:2500,cat:'Hair',type:'expense'},
+    {id:7,desc:'Nails done',amt:1500,cat:'Nails',type:'expense'},
+  ];
+  let nextId = 8;
+  let vaultAmt = 5000;
+  let vaultMonths = 6;
+  let goals = [{name:'Emergency fund',target:100000},{name:'Vacation fund',target:50000}];
+  let spendCats = [
+    {name:'Food',target:8000},{name:'Transport',target:3000},
+    {name:'Hair',target:3000},{name:'Housing',target:20000},{name:'Nails',target:2000}
+  ];
+  let barC, pieC, savC;
+
+  const catColors = {
+    Salary:'#1D9E75',Freelance:'#6c2bd9',Food:'#f0a020',Transport:'#D85A30',
+    Housing:'#7F77DD',Health:'#D4537E',Hair:'#c060d0',Nails:'#e080b0',
+    Vacation:'#20b0a0',Shopping:'#639922',Entertainment:'#d08020',Savings:'#0F6E56',Other:'#888'
+  };
+  const catEmoji = {
+    Salary:'💼',Freelance:'💻',Food:'🍽️',Transport:'🚗',Housing:'🏠',
+    Health:'💊',Hair:'💇',Nails:'💅',Vacation:'✈️',Shopping:'🛍️',
+    Entertainment:'🎬',Savings:'🐷',Other:'📦'
+  };
+
+  const quotes = [
+    {t:'"The secret of getting ahead is getting started."',a:'Mark Twain'},
+    {t:'"Do not save what is left after spending, but spend what is left after saving."',a:'Warren Buffett'},
+    {t:'"A budget is telling your money where to go instead of wondering where it went."',a:'Dave Ramsey'},
+    {t:'"Financial freedom is available to those who learn about it and work for it."',a:'Robert Kiyosaki'},
+    {t:'"It is not your salary that makes you rich, it is your spending habits."',a:'Charles A. Jaffe'},
+    {t:'"The habit of saving is itself an education."',a:'T.T. Munger'},
+    {t:'"Beware of little expenses. A small leak will sink a great ship."',a:'Benjamin Franklin'},
+    {t:'"You must gain control over your money or the absence of it will forever control you."',a:'Dave Ramsey'},
+    {t:'"Every coin you save is a future version of you saying thank you."',a:'Unknown'},
+    {t:'"Start where you are. Use what you have. Do what you can."',a:'Arthur Ashe'},
+    {t:'"Wealth is not about having a lot of money; it is about having a lot of options."',a:'Chris Rock'},
+    {t:'"An investment in knowledge pays the best interest."',a:'Benjamin Franklin'},
+  ];
+
+  const milestones = [
+    {amt:100,icon:'🌱',name:'First step',desc:'KES 100 saved — your journey begins right here!'},
+    {amt:500,icon:'🐣',name:'Hatching saver',desc:'KES 500 — you are warming up nicely!'},
+    {amt:1000,icon:'⭐',name:'1K club',desc:'KES 1,000 — one thousand strong and counting!'},
+    {amt:5000,icon:'🔥',name:'On fire',desc:'KES 5,000 — you are building serious momentum!'},
+    {amt:10000,icon:'🏅',name:'10K milestone',desc:'KES 10,000 — double digit thousands, lets go!'},
+    {amt:25000,icon:'🏆',name:'Goal crusher',desc:'KES 25,000 — you are absolutely serious about this!'},
+    {amt:50000,icon:'💎',name:'Diamond saver',desc:'KES 50,000 — halfway to six figures already!'},
+    {amt:100000,icon:'🚀',name:'Six figure club',desc:'KES 100,000 — you are officially in another league!'},
+    {amt:250000,icon:'👑',name:'Wealth royalty',desc:'KES 250,000 — the crown belongs to you!'},
+    {amt:500000,icon:'🌍',name:'Half a million',desc:'KES 500,000 — absolutely legendary status!'},
+  ];
+
+  function fmt(n){
+    const v = cur === 'KES' ? Math.round(n) : +(n/RATE).toFixed(2);
+    return cur + ' ' + v.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:2});
+  }
+
+  function setCur(c){
+    cur = c;
+    document.querySelectorAll('.cur-tog button').forEach(b => b.classList.toggle('active', b.textContent === c));
+    render();
+  }
+
+  function showTab(t){
+    document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-'+t).classList.add('active');
+    document.querySelectorAll('.tab')[['transactions','spending','savings','motivation'].indexOf(t)].classList.add('active');
+  }
+
+  function addTx(){
+    const desc = document.getElementById('f-desc').value.trim();
+    const amt = parseFloat(document.getElementById('f-amt').value);
+    const cat = document.getElementById('f-cat').value;
+    const type = document.getElementById('f-type').value;
+    if(!desc || isNaN(amt) || amt < 100){alert('Please fill in a description and a minimum amount of KES 100');return}
+    txs.unshift({id:nextId++,desc,amt,cat,type});
+    document.getElementById('f-desc').value = '';
+    document.getElementById('f-amt').value = '';
+    render();
+  }
+
+  function delTx(id){txs = txs.filter(t => t.id !== id);render()}
+
+  function addCat(){
+    const name = document.getElementById('sc-name').value.trim();
+    const target = parseFloat(document.getElementById('sc-target').value);
+    if(!name || isNaN(target) || target < 100){alert('Fill in category name and a minimum target of KES 100');return}
+    if(spendCats.find(c => c.name.toLowerCase() === name.toLowerCase())){alert('That category already exists!');return}
+    spendCats.push({name,target});
+    document.getElementById('sc-name').value = '';
+    document.getElementById('sc-target').value = '';
+    render();
+  }
+
+  function delCat(name){spendCats = spendCats.filter(c => c.name !== name);render()}
+
+  function addGoal(){
+    const name = document.getElementById('sg-name').value.trim();
+    const target = parseFloat(document.getElementById('sg-target').value);
+    if(!name || isNaN(target) || target < 100){alert('Fill in goal name and a target of at least KES 100');return}
+    goals.push({name,target});
+    document.getElementById('sg-name').value = '';
+    document.getElementById('sg-target').value = '';
+    render();
+  }
+
+  function deposit(){
+    const amt = parseFloat(document.getElementById('dep-amt').value);
+    const months = parseInt(document.getElementById('dep-months').value) || 12;
+    if(isNaN(amt) || amt < 100){alert('Minimum deposit is KES 100 — every shilling counts!');return}
+    vaultAmt += amt;
+    vaultMonths = months;
+    document.getElementById('dep-amt').value = '';
+    render();
+    showSaveToast(amt);
+  }
+
+  function quickSave(amt){
+    vaultAmt += amt;
+    vaultMonths = parseInt(document.getElementById('dep-months').value) || 12;
+    render();
+    showSaveToast(amt);
+  }
+
+  function showSaveToast(amt){
+    const next = milestones.find(m => m.amt > vaultAmt);
+    const msg = next
+      ? 'KES '+amt.toLocaleString()+' added to your vault! ' + fmt(next.amt - vaultAmt) + ' to go until your next milestone!'
+      : 'KES '+amt.toLocaleString()+' added! You are at the top — legendary!';
+    alert(msg);
+  }
+
+  let qIdx = 0;
+  function newQuote(){
+    qIdx = (qIdx+1) % quotes.length;
+    document.getElementById('quote-text').textContent = quotes[qIdx].t;
+    document.getElementById('quote-author').textContent = '— '+quotes[qIdx].a;
+  }
+
+  function render(){
+    const income = txs.filter(t => t.type==='income').reduce((s,t)=>s+t.amt,0);
+    const expense = txs.filter(t => t.type==='expense').reduce((s,t)=>s+t.amt,0);
+    const bal = income - expense;
+    const interest = Math.round(vaultAmt * INTEREST * (vaultMonths/12));
+    const vaultVal = vaultAmt + interest;
+
+    document.getElementById('m-inc').textContent = fmt(income);
+    document.getElementById('m-exp').textContent = fmt(expense);
+    document.getElementById('m-sav').textContent = fmt(vaultAmt);
+    const bEl = document.getElementById('m-bal');
+    bEl.textContent = fmt(bal);
+    bEl.className = 'hv '+(bal>=0?'pos':'neg');
+
+    document.getElementById('sv-total').textContent = fmt(vaultAmt);
+    document.getElementById('sv-interest').textContent = fmt(interest);
+    document.getElementById('sv-value').textContent = fmt(vaultVal);
+
+    // transactions
+    const txEl = document.getElementById('tx-list');
+    txEl.innerHTML = txs.length ? txs.map(t=>`
+      <div class="tx">
+        <div class="tx-l">
+          <div class="tx-avatar" style="background:${catColors[t.cat]||'#888'}20">${catEmoji[t.cat]||'📦'}</div>
+          <div>
+            <div class="tx-name">${t.desc}</div>
+            <div class="tx-sub">${t.cat}</div>
+          </div>
+        </div>
+        <div class="tx-r">
+          <span class="tx-amt" style="color:${t.type==='income'?'#1a9e6e':'#d84040'}">${t.type==='income'?'+':'-'}${fmt(t.amt)}</span>
+          <button class="tx-del" onclick="delTx(${t.id})" aria-label="Delete transaction"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>`).join('')
+      : '<div class="empty"><i class="ti ti-inbox"></i><span>No transactions yet</span></div>';
+
+    // spending cats pills
+    document.getElementById('cat-pills').innerHTML = spendCats.map(c=>`
+      <div class="cat-pill">
+        <div class="cat-pill-dot" style="background:${catColors[c.name]||'#888'}"></div>
+        ${c.name} — ${fmt(c.target)}
+        <button class="cat-pill-del" onclick="delCat('${c.name}')" aria-label="Remove category"><i class="ti ti-x"></i></button>
+      </div>`).join('');
+
+    // spending allocations
+    const catTotals = {};
+    txs.filter(t=>t.type==='expense').forEach(t=>{catTotals[t.cat]=(catTotals[t.cat]||0)+t.amt});
+    const allocEl = document.getElementById('alloc-list');
+    if(spendCats.length){
+      allocEl.innerHTML = spendCats.map(c=>{
+        const spent = catTotals[c.name]||0;
+        const pct = Math.min(100,Math.round(spent/c.target*100));
+        const color = pct>100?'#d84040':pct>75?'#e89a20':'#1a9e6e';
+        return`<div class="prog-wrap">
+          <div class="prog-header">
+            <span class="prog-name">${catEmoji[c.name]||'📦'} ${c.name}</span>
+            <span class="prog-vals">${fmt(spent)} <span style="color:var(--text-light)">of ${fmt(c.target)}</span></span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${color}"></div></div>
+          <div class="prog-pct">${pct}% of monthly target used</div>
+        </div>`
+      }).join('')
+    } else {
+      allocEl.innerHTML = '<div class="empty"><i class="ti ti-chart-pie"></i><span>Add a spending category above to track it</span></div>';
+    }
+
+    // goals
+    document.getElementById('goals-list').innerHTML = goals.length ? goals.map(g=>{
+      const pct = Math.min(100,Math.round(vaultAmt/g.target*100));
+      return`<div class="prog-wrap">
+        <div class="prog-header">
+          <span class="prog-name">🎯 ${g.name}</span>
+          <span class="prog-vals">${fmt(vaultAmt)} <span style="color:var(--text-light)">of ${fmt(g.target)}</span> (${pct}%)</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:linear-gradient(90deg,#6c2bd9,#9b59f5)"></div></div>
+        <div class="prog-pct">${pct>=100?'🎉 Goal reached!':fmt(g.target-vaultAmt)+' to go'}</div>
+      </div>`
+    }).join('') : '<div class="empty"><i class="ti ti-flag"></i><span>No goals set yet — add one above!</span></div>';
+
+    // milestones
+    document.getElementById('milestones-list').innerHTML = milestones.map(m=>{
+      const reached = vaultAmt >= m.amt;
+      return`<div class="milestone ${reached?'reached':''}">
+        <div class="ms-icon">${m.icon}</div>
+        <div>
+          <div class="ms-name">${m.name}</div>
+          <div class="ms-sub">${fmt(m.amt)} — ${m.desc}</div>
+        </div>
+        ${reached?'<span class="ms-badge"><i class="ti ti-check"></i> Reached</span>':'<span class="ms-locked"><i class="ti ti-lock"></i> '+fmt(m.amt)+'</span>'}
+      </div>`
+    }).join('');
+
+    // bar chart
+    const incV = cur==='KES'?income:+(income/RATE).toFixed(2);
+    const expV = cur==='KES'?expense:+(expense/RATE).toFixed(2);
+    if(barC)barC.destroy();
+    barC = new Chart(document.getElementById('barChart'),{
+      type:'bar',
+      data:{labels:['Income','Expenses'],datasets:[{data:[incV,expV],backgroundColor:['#1a9e6e','#d84040'],borderRadius:10,borderSkipped:false}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+cur+' '+ctx.raw.toLocaleString()}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>cur+' '+v.toLocaleString()},grid:{color:'rgba(108,43,217,.06)'}},x:{grid:{display:false}}}}
+    });
+
+    // pie chart
+    const cats = Object.keys(catTotals);
+    const pieVals = cats.map(c=>cur==='KES'?catTotals[c]:+(catTotals[c]/RATE).toFixed(2));
+    const pieCols = cats.map(c=>catColors[c]||'#888');
+    document.getElementById('pie-legend').innerHTML = cats.map((c,i)=>`<span><span class="pie-legend-dot" style="background:${pieCols[i]}"></span>${c}</span>`).join('');
+    if(pieC)pieC.destroy();
+    if(cats.length){
+      pieC = new Chart(document.getElementById('pieChart'),{
+        type:'doughnut',
+        data:{labels:cats,datasets:[{data:pieVals,backgroundColor:pieCols,borderWidth:3,borderColor:'#faf8ff'}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+cur+' '+ctx.raw.toLocaleString()}}},cutout:'65%'}
+      });
+    }
+
+    // savings chart
+    const months = Array.from({length:12},(_,i)=>i+1);
+    const savDisp = months.map(m=>{
+      const v = Math.round(vaultAmt*(1+INTEREST*m/12));
+      return cur==='KES'?v:+(v/RATE).toFixed(2);
+    });
+    if(savC)savC.destroy();
+    savC = new Chart(document.getElementById('savChart'),{
+      type:'line',
+      data:{labels:months.map(m=>m+'mo'),datasets:[{label:'Vault value',data:savDisp,borderColor:'#f0c040',backgroundColor:'rgba(240,192,64,.1)',fill:true,tension:.45,pointRadius:4,pointBackgroundColor:'#f0c040',pointBorderColor:'#fff',pointBorderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+cur+' '+ctx.raw.toLocaleString()}}},scales:{y:{beginAtZero:false,ticks:{callback:v=>cur+' '+v.toLocaleString()},grid:{color:'rgba(108,43,217,.06)'}},x:{grid:{display:false}}}}
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>

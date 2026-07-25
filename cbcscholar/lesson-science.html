@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Science — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><a href="index.html"><span>📚</span><span class="logo-text">CBC<strong>Scholar</strong></span></a></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span>🏠</span> Dashboard</a>
+      <a href="subjects.html" class="nav-item active"><span>📘</span> Subjects</a>
+      <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+      <a href="ai-tutor.html" class="nav-item"><span>🤖</span> AI Tutor</a>
+      <a href="progress.html" class="nav-item"><span>📊</span> My Progress</a>
+      <a href="projects.html" class="nav-item"><span>🛠️</span> Projects</a>
+    </nav>
+    <div class="sidebar-bottom"><a href="index.html" class="nav-item"><span>🚪</span> Log out</a></div>
+  </aside>
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-greeting"><h1>Science & Technology</h1><p>Grade 5 · CBC Curriculum</p></div>
+      <div class="topbar-right"><div class="token-display"><span>🪙</span><span>340</span></div><div class="avatar-btn">A</div></div>
+    </header>
+    <div class="app-content">
+      <div class="lesson-layout">
+        <div class="topic-sidebar">
+          <div class="ts-header">Topics</div>
+          <div class="topic-list">
+            <div class="topic-item done"><span>✅</span> 1. Living Things</div>
+            <div class="topic-item done"><span>✅</span> 2. Plants & Animals</div>
+            <div class="topic-item done"><span>✅</span> 3. The Human Body</div>
+            <div class="topic-item done"><span>✅</span> 4. States of Matter</div>
+            <div class="topic-item done"><span>✅</span> 5. The Water Cycle</div>
+            <div class="topic-item active"><span>📖</span> 6. Photosynthesis</div>
+            <div class="topic-item locked"><span>🔒</span> 7. Simple Machines</div>
+            <div class="topic-item locked"><span>🔒</span> 8. Electricity</div>
+            <div class="topic-item locked"><span>🔒</span> 9. Project: Volcano</div>
+          </div>
+        </div>
+        <div class="lesson-content">
+          <div class="audio-bar">
+            <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">🔊 Listen to notes</button>
+            <div class="audio-info" id="audioInfo" style="display:none"><span id="audioStatus">▶ Playing...</span><button onclick="stopAudio()" class="audio-stop">⏹ Stop</button></div>
+          </div>
+          <div class="notes-card" id="notesContent">
+            <h2>🌿 Photosynthesis</h2>
+            <div class="note-intro">Photosynthesis is the process by which <strong>green plants make their own food</strong> using sunlight. It is one of the most important processes on Earth because it produces the oxygen we breathe! 🌍</div>
+            <h3>What Plants Need for Photosynthesis</h3>
+            <p>Plants need three things to make food:</p>
+            <div class="examples-grid">
+              <div class="example-card"><div class="ex-visual">☀️</div><div class="ex-text"><strong>Sunlight</strong> — the energy source that powers the whole process</div></div>
+              <div class="example-card"><div class="ex-visual">💧</div><div class="ex-text"><strong>Water</strong> — absorbed from the soil through the plant's roots</div></div>
+              <div class="example-card"><div class="ex-visual">🌬️</div><div class="ex-text"><strong>Carbon dioxide (CO₂)</strong> — absorbed from the air through tiny holes in leaves called stomata</div></div>
+            </div>
+            <h3>Where Does Photosynthesis Happen?</h3>
+            <p>Photosynthesis happens mainly in the <strong>leaves</strong> of a plant. Leaves are green because they contain a special substance called <strong>chlorophyll</strong>. Chlorophyll is what absorbs sunlight to power the process.</p>
+            <div class="key-point">💡 <strong>Remember:</strong> CHLOROPHYLL is inside CHLOROPLASTS — tiny structures inside leaf cells. The green colour of leaves comes from chlorophyll!</div>
+            <h3>What Does the Plant Produce?</h3>
+            <p>After photosynthesis, the plant produces:</p>
+            <div class="examples-grid">
+              <div class="example-card"><div class="ex-visual">🍬</div><div class="ex-text"><strong>Glucose (sugar)</strong> — used by the plant as food and energy for growth</div></div>
+              <div class="example-card"><div class="ex-visual">😮‍💨</div><div class="ex-text"><strong>Oxygen</strong> — released into the air as a by-product. This is the oxygen WE breathe!</div></div>
+            </div>
+            <h3>The Photosynthesis Formula</h3>
+            <div class="formula-box">
+              Carbon dioxide + Water + Sunlight → Glucose + Oxygen
+              <div class="formula-note">CO₂ + H₂O + Light Energy → C₆H₁₂O₆ + O₂</div>
+            </div>
+            <h3>Word Origin</h3>
+            <p><strong>Photo</strong> = light (Greek) &nbsp;|&nbsp; <strong>Synthesis</strong> = making or putting together</p>
+            <p>So <strong>Photosynthesis</strong> literally means <em>"making things using light"</em>! 💡</p>
+            <div class="summary-box">
+              <h4>📝 Summary</h4>
+              <ul>
+                <li>Plants make food through photosynthesis</li>
+                <li>They need sunlight, water, and carbon dioxide</li>
+                <li>Photosynthesis happens in leaves using chlorophyll</li>
+                <li>Products are glucose (food) and oxygen (for us to breathe)</li>
+                <li>Photosynthesis is why plants are called PRODUCERS in a food chain</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lesson-actions">
+            <button class="btn-secondary" onclick="window.location.href='subjects.html'">← Back to subjects</button>
+            <button class="btn-primary-app" onclick="markDoneAndQuiz()">✅ Mark done & take quiz (+50 🪙)</button>
+            <a href="ai-tutor.html" class="btn-ask-ai">🤖 Ask AI Tutor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="completionModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-emoji">🎉</div>
+      <h2>Topic Complete!</h2>
+      <p>You finished <strong>Photosynthesis</strong>. Amazing!</p>
+      <div class="modal-tokens">+50 🪙 tokens added!</div>
+      <div class="modal-actions">
+        <button class="btn-primary-app" onclick="goToQuiz()">Take the quiz →</button>
+        <button class="btn-secondary" onclick="closeModal()">Continue reading</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/lesson.js"></script>
+</body>
+</html>

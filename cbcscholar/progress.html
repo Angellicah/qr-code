@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Progress — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📚</span><span class="logo-text">CBC<strong>Scholar</strong></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span>🏠</span> Dashboard</a>
+      <a href="subjects.html" class="nav-item"><span>📘</span> Subjects</a>
+      <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+      <a href="ai-tutor.html" class="nav-item"><span>🤖</span> AI Tutor</a>
+      <a href="progress.html" class="nav-item active"><span>📊</span> My Progress</a>
+      <a href="projects.html" class="nav-item"><span>🛠️</span> Projects</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item"><span>🚪</span> Log out</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-greeting">
+        <h1>My Progress 📊</h1>
+        <p>Track your learning journey</p>
+      </div>
+      <div class="topbar-right">
+        <div class="token-display"><span>🪙</span><span>340</span></div>
+        <div class="avatar-btn">A</div>
+      </div>
+    </header>
+
+    <div class="app-content">
+
+      <!-- BIG STATS -->
+      <div class="progress-stats-row">
+        <div class="prog-stat-big purple">
+          <div class="psb-val">340</div>
+          <div class="psb-lbl">🪙 Total Tokens</div>
+        </div>
+        <div class="prog-stat-big teal">
+          <div class="psb-val">5🔥</div>
+          <div class="psb-lbl">Day Streak</div>
+        </div>
+        <div class="prog-stat-big amber">
+          <div class="psb-val">18</div>
+          <div class="psb-lbl">✅ Topics Completed</div>
+        </div>
+        <div class="prog-stat-big green">
+          <div class="psb-val">72%</div>
+          <div class="psb-lbl">Grade 5 Complete</div>
+        </div>
+        <div class="prog-stat-big blue">
+          <div class="psb-val">24</div>
+          <div class="psb-lbl">🎯 Quizzes Taken</div>
+        </div>
+        <div class="prog-stat-big pink">
+          <div class="psb-val">86%</div>
+          <div class="psb-lbl">Avg Quiz Score</div>
+        </div>
+      </div>
+
+      <div class="progress-grid">
+
+        <!-- WEEKLY ACTIVITY -->
+        <div class="progress-card">
+          <h3>Weekly study activity</h3>
+          <div class="bar-chart">
+            <div class="bar-col">
+              <div class="bar-fill" style="height:55%"></div>
+              <div class="bar-day">Mon</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height:80%"></div>
+              <div class="bar-day">Tue</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height:30%"></div>
+              <div class="bar-day">Wed</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height:70%"></div>
+              <div class="bar-day">Thu</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height:65%"></div>
+              <div class="bar-day">Fri</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height:20%"></div>
+              <div class="bar-day">Sat</div>
+            </div>
+            <div class="bar-col">
+              <div class="bar-fill" style="height:5%"></div>
+              <div class="bar-day">Sun</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBJECT SCORES -->
+        <div class="progress-card">
+          <h3>Subject completion</h3>
+          <div class="subject-prog-list">
+            <div class="spl-row">
+              <span class="spl-icon">🔬</span>
+              <span class="spl-name">Science</span>
+              <div class="spl-bar"><div class="spl-fill" style="width:80%;background:#0EA5A0"></div></div>
+              <span class="spl-pct">80%</span>
+            </div>
+            <div class="spl-row">
+              <span class="spl-icon">💪</span>
+              <span class="spl-name">PE & Health</span>
+              <div class="spl-bar"><div class="spl-fill" style="width:90%;background:#84CC16"></div></div>
+              <span class="spl-pct">90%</span>
+            </div>
+            <div class="spl-row">
+              <span class="spl-icon">🇰🇪</span>
+              <span class="spl-name">Kiswahili</span>
+              <div class="spl-bar"><div class="spl-fill" style="width:70%;background:#F59E0B"></div></div>
+              <span class="spl-pct">70%</span>
+            </div>
+            <div class="spl-row">
+              <span class="spl-icon">✝️</span>
+              <span class="spl-name">CRE / IRE</span>
+              <div class="spl-bar"><div class="spl-fill" style="width:55%;background:#10B981"></div></div>
+              <span class="spl-pct">55%</span>
+            </div>
+            <div class="spl-row">
+              <span class="spl-icon">🔢</span>
+              <span class="spl-name">Mathematics</span>
+              <div class="spl-bar"><div class="spl-fill" style="width:60%;background:#6C3CE1"></div></div>
+              <span class="spl-pct">60%</span>
+            </div>
+            <div class="spl-row">
+              <span class="spl-icon">📖</span>
+              <span class="spl-name">English</span>
+              <div class="spl-bar"><div class="spl-fill" style="width:45%;background:#EF4444"></div></div>
+              <span class="spl-pct">45%</span>
+            </div>
+            <div class="spl-row">
+              <span class="spl-icon">🌍</span>
+              <span class="spl-name">Social Studies</span>
+              <div class="spl-bar"><div class="spl-fill" style="width:30%;background:#3B82F6"></div></div>
+              <span class="spl-pct">30%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GRADE JOURNEY -->
+        <div class="progress-card">
+          <h3>Grade journey</h3>
+          <div class="grade-journey">
+            <div class="gj-item done"><div class="gj-circle">✓</div><div class="gj-label">Grade 1</div></div>
+            <div class="gj-line done"></div>
+            <div class="gj-item done"><div class="gj-circle">✓</div><div class="gj-label">Grade 2</div></div>
+            <div class="gj-line done"></div>
+            <div class="gj-item done"><div class="gj-circle">✓</div><div class="gj-label">Grade 3</div></div>
+            <div class="gj-line done"></div>
+            <div class="gj-item done"><div class="gj-circle">✓</div><div class="gj-label">Grade 4</div></div>
+            <div class="gj-line active"></div>
+            <div class="gj-item current"><div class="gj-circle">5</div><div class="gj-label">Grade 5</div></div>
+            <div class="gj-line"></div>
+            <div class="gj-item locked"><div class="gj-circle">🔒</div><div class="gj-label">Grade 6</div></div>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-top:16px;">Complete all Grade 5 subjects to unlock Grade 6!</p>
+        </div>
+
+        <!-- BADGES / ACHIEVEMENTS -->
+        <div class="progress-card">
+          <h3>Your badges 🏆</h3>
+          <div class="badges-grid">
+            <div class="badge-item earned">
+              <div class="badge-icon">🔥</div>
+              <div class="badge-name">5-Day Streak</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-icon">🎯</div>
+              <div class="badge-name">Quiz Master</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-icon">🔬</div>
+              <div class="badge-name">Science Star</div>
+            </div>
+            <div class="badge-item earned">
+              <div class="badge-icon">💪</div>
+              <div class="badge-name">PE Champion</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-icon">🏅</div>
+              <div class="badge-name">Grade 5 Hero</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-icon">🌟</div>
+              <div class="badge-name">Top Scorer</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-icon">📚</div>
+              <div class="badge-name">Bookworm</div>
+            </div>
+            <div class="badge-item locked">
+              <div class="badge-icon">🚀</div>
+              <div class="badge-name">Fast Learner</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

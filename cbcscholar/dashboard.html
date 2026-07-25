@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body class="app-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html">
+        <span>📚</span>
+        <span class="logo-text">CBC<strong>Scholar</strong></span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active"><span>🏠</span> Dashboard</a>
+      <a href="subjects.html" class="nav-item"><span>📘</span> Subjects</a>
+      <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+      <a href="ai-tutor.html" class="nav-item"><span>🤖</span> AI Tutor</a>
+      <a href="progress.html" class="nav-item"><span>📊</span> My Progress</a>
+      <a href="projects.html" class="nav-item"><span>🛠️</span> Projects</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item"><span>🚪</span> Log out</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="app-main">
+
+    <!-- TOP BAR -->
+    <header class="app-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-greeting">
+        <h1>Good morning, Amara! 👋</h1>
+        <p>Ready to learn something new today?</p>
+      </div>
+      <div class="topbar-right">
+        <div class="notif-btn" id="notifBtn">
+          🔔
+          <span class="notif-dot"></span>
+        </div>
+        <div class="token-display">
+          <span>🪙</span>
+          <span id="tokenCount">340</span>
+        </div>
+        <div class="avatar-btn">A</div>
+      </div>
+    </header>
+
+    <!-- NOTIFICATION BANNER -->
+    <div class="study-reminder" id="studyReminder">
+      <span>⏰</span>
+      <div>
+        <strong>Time to study!</strong> You haven't studied Mathematics today. Keep your 5-day streak going!
+      </div>
+      <button onclick="document.getElementById('studyReminder').style.display='none'">✕</button>
+    </div>
+
+    <div class="app-content">
+
+      <!-- STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-card purple">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-info">
+            <div class="stat-val">5</div>
+            <div class="stat-lbl">Day streak</div>
+          </div>
+        </div>
+        <div class="stat-card teal">
+          <div class="stat-icon">🪙</div>
+          <div class="stat-info">
+            <div class="stat-val">340</div>
+            <div class="stat-lbl">Tokens earned</div>
+          </div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <div class="stat-val">18</div>
+            <div class="stat-lbl">Topics done</div>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <div class="stat-val">72%</div>
+            <div class="stat-lbl">Grade 5 done</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTINUE + QUICK ACTIONS -->
+      <div class="dash-grid">
+
+        <div class="dash-left">
+          <!-- CONTINUE STUDYING -->
+          <div class="section-card">
+            <div class="section-card-header">
+              <h2>Continue studying</h2>
+              <a href="subjects.html" class="see-all">See all →</a>
+            </div>
+            <div class="continue-cards">
+              <a href="lesson.html?subject=maths&topic=fractions" class="continue-card purple-card">
+                <div class="cc-icon">🔢</div>
+                <div class="cc-info">
+                  <div class="cc-title">Mathematics</div>
+                  <div class="cc-sub">Fractions — Topic 4 of 8</div>
+                  <div class="cc-bar"><div class="cc-fill" style="width:50%"></div></div>
+                </div>
+                <div class="cc-arrow">→</div>
+              </a>
+              <a href="lesson.html?subject=science&topic=photosynthesis" class="continue-card teal-card">
+                <div class="cc-icon">🔬</div>
+                <div class="cc-info">
+                  <div class="cc-title">Science & Technology</div>
+                  <div class="cc-sub">Photosynthesis — Topic 6 of 9</div>
+                  <div class="cc-bar"><div class="cc-fill" style="width:66%"></div></div>
+                </div>
+                <div class="cc-arrow">→</div>
+              </a>
+              <a href="lesson.html?subject=english&topic=grammar" class="continue-card amber-card">
+                <div class="cc-icon">📖</div>
+                <div class="cc-info">
+                  <div class="cc-title">English</div>
+                  <div class="cc-sub">Grammar — Topic 3 of 7</div>
+                  <div class="cc-bar"><div class="cc-fill" style="width:42%"></div></div>
+                </div>
+                <div class="cc-arrow">→</div>
+              </a>
+            </div>
+          </div>
+
+          <!-- TODAY'S QUIZ -->
+          <div class="section-card">
+            <div class="section-card-header">
+              <h2>Today's challenge</h2>
+              <a href="quiz.html" class="see-all">Start quiz →</a>
+            </div>
+            <div class="challenge-card">
+              <div class="challenge-left">
+                <div class="challenge-icon">🎯</div>
+                <div>
+                  <div class="challenge-title">Science Trivia — Grade 5</div>
+                  <div class="challenge-sub">5 questions · ~5 minutes · +50 tokens</div>
+                </div>
+              </div>
+              <a href="quiz.html" class="btn-challenge">Play now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-right">
+          <!-- GRADE PROGRESS -->
+          <div class="section-card">
+            <h2>Grade 5 progress</h2>
+            <div class="grade-progress-ring">
+              <svg viewBox="0 0 100 100" class="ring-svg">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#EDE9FD" stroke-width="10"/>
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#6C3CE1" stroke-width="10"
+                  stroke-dasharray="251.2" stroke-dashoffset="70" stroke-linecap="round"
+                  transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-pct">72%</div>
+                <div class="ring-lbl">complete</div>
+              </div>
+            </div>
+            <div class="subj-progress-list">
+              <div class="sp-row">
+                <span>🔬 Science</span>
+                <div class="sp-bar"><div class="sp-fill" style="width:80%;background:#0EA5A0"></div></div>
+                <span>80%</span>
+              </div>
+              <div class="sp-row">
+                <span>🇰🇪 Kiswahili</span>
+                <div class="sp-bar"><div class="sp-fill" style="width:70%;background:#F59E0B"></div></div>
+                <span>70%</span>
+              </div>
+              <div class="sp-row">
+                <span>🔢 Maths</span>
+                <div class="sp-bar"><div class="sp-fill" style="width:60%;background:#6C3CE1"></div></div>
+                <span>60%</span>
+              </div>
+              <div class="sp-row">
+                <span>📖 English</span>
+                <div class="sp-bar"><div class="sp-fill" style="width:45%;background:#EF4444"></div></div>
+                <span>45%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RECENT TOKENS -->
+          <div class="section-card">
+            <h2>Recent tokens 🪙</h2>
+            <div class="token-list">
+              <div class="token-row-item">
+                <div class="token-icon">✅</div>
+                <div class="token-info">
+                  <div>Completed Science Ch.3</div>
+                  <div class="token-time">2 hours ago</div>
+                </div>
+                <div class="token-amt">+50</div>
+              </div>
+              <div class="token-row-item">
+                <div class="token-icon">🎯</div>
+                <div class="token-info">
+                  <div>Quiz: English 9/10</div>
+                  <div class="token-time">Yesterday</div>
+                </div>
+                <div class="token-amt">+30</div>
+              </div>
+              <div class="token-row-item">
+                <div class="token-icon">🔥</div>
+                <div class="token-info">
+                  <div>5-day streak bonus</div>
+                  <div class="token-time">Today</div>
+                </div>
+                <div class="token-amt">+20</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

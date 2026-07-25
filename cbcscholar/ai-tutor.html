@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Tutor — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body class="app-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><span>📚</span><span class="logo-text">CBC<strong>Scholar</strong></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span>🏠</span> Dashboard</a>
+      <a href="subjects.html" class="nav-item"><span>📘</span> Subjects</a>
+      <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+      <a href="ai-tutor.html" class="nav-item active"><span>🤖</span> AI Tutor</a>
+      <a href="progress.html" class="nav-item"><span>📊</span> My Progress</a>
+      <a href="projects.html" class="nav-item"><span>🛠️</span> Projects</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item"><span>🚪</span> Log out</a>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      <div class="topbar-greeting">
+        <h1>AI Tutor 🤖</h1>
+        <p>Ask anything about your CBC subjects</p>
+      </div>
+      <div class="topbar-right">
+        <div class="token-display"><span>🪙</span><span>340</span></div>
+        <div class="avatar-btn">A</div>
+      </div>
+    </header>
+
+    <div class="app-content tutor-content">
+
+      <div class="tutor-layout">
+
+        <!-- CHAT AREA -->
+        <div class="chat-area">
+          <div class="chat-messages" id="chatMessages">
+
+            <!-- Welcome message -->
+            <div class="chat-msg ai-msg">
+              <div class="chat-avatar-ai">🤖</div>
+              <div class="chat-bubble-ai">
+                <p>Habari! Hello! 👋 I'm your CBC Scholar AI Tutor.</p>
+                <p>I can help you with <strong>any subject</strong> from Grade 1 to Grade 12 — Mathematics, Science, English, Kiswahili, Social Studies, and more!</p>
+                <p>Just ask me anything. What are you studying today? 😊</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TYPING INDICATOR -->
+          <div class="typing-indicator" id="typingIndicator" style="display:none">
+            <div class="chat-avatar-ai">🤖</div>
+            <div class="typing-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- QUICK PROMPTS -->
+          <div class="quick-prompts" id="quickPrompts">
+            <button class="qp-btn" onclick="sendQuickPrompt('Explain photosynthesis simply')">🌱 Explain photosynthesis</button>
+            <button class="qp-btn" onclick="sendQuickPrompt('How do I add fractions with different denominators?')">🔢 Adding fractions</button>
+            <button class="qp-btn" onclick="sendQuickPrompt('What is the water cycle?')">💧 Water cycle</button>
+            <button class="qp-btn" onclick="sendQuickPrompt('Give me a Science trivia question for Grade 5')">⚡ Give me trivia</button>
+            <button class="qp-btn" onclick="sendQuickPrompt('Explain the branches of government in Kenya')">🇰🇪 Kenya government</button>
+            <button class="qp-btn" onclick="sendQuickPrompt('Help me understand grammar rules in English')">📖 English grammar</button>
+          </div>
+
+          <!-- INPUT -->
+          <div class="chat-input-area">
+            <div class="chat-input-box">
+              <textarea 
+                id="chatInput" 
+                placeholder="Ask your tutor anything... e.g. What is photosynthesis?" 
+                rows="1"
+                onkeydown="handleChatKey(event)"
+              ></textarea>
+              <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                <span>➤</span>
+              </button>
+            </div>
+            <div class="chat-hint">Press Enter to send · Shift+Enter for new line</div>
+          </div>
+        </div>
+
+        <!-- SIDE PANEL -->
+        <div class="tutor-side">
+          <div class="tutor-info-card">
+            <div class="tic-header">
+              <div class="tic-avatar">🤖</div>
+              <div>
+                <div class="tic-name">Scholar AI</div>
+                <div class="tic-status">● Online</div>
+              </div>
+            </div>
+            <p>I know the full CBC curriculum for Grade 1–12. Ask me about any topic, concept, or subject!</p>
+          </div>
+
+          <div class="tutor-subjects-card">
+            <div class="tsc-title">Ask about a subject</div>
+            <div class="tsc-grid">
+              <button onclick="sendQuickPrompt('Help me with Mathematics for Grade 5')" class="tsc-btn">🔢 Maths</button>
+              <button onclick="sendQuickPrompt('Help me with Science for Grade 5')" class="tsc-btn">🔬 Science</button>
+              <button onclick="sendQuickPrompt('Help me with English for Grade 5')" class="tsc-btn">📖 English</button>
+              <button onclick="sendQuickPrompt('Help me with Kiswahili for Grade 5')" class="tsc-btn">🇰🇪 Kiswahili</button>
+              <button onclick="sendQuickPrompt('Help me with Social Studies for Grade 5')" class="tsc-btn">🌍 Social</button>
+              <button onclick="sendQuickPrompt('Help me with CRE for Grade 5')" class="tsc-btn">✝️ CRE</button>
+            </div>
+          </div>
+
+          <div class="tutor-tip-card">
+            <div class="ttc-title">💡 Study tip</div>
+            <p>Break your study sessions into 25-minute blocks, then take a 5-minute break. This is called the Pomodoro Technique and helps you remember more!</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ai-tutor.js"></script>
+</body>
+</html>

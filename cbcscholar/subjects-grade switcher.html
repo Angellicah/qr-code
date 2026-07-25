@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subjects — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+</head>
+<body class="app-body">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><a href="index.html"><span>📚</span><span class="logo-text">CBC<strong>Scholar</strong></span></a></div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-item"><span>🏠</span> Dashboard</a>
+    <a href="subjects.html" class="nav-item active"><span>📘</span> Subjects</a>
+    <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+    <a href="ai-tutor.html" class="nav-item"><span>🤖</span> AI Tutor</a>
+    <a href="progress.html" class="nav-item"><span>📊</span> Progress</a>
+    <a href="projects.html" class="nav-item"><span>🛠️</span> Projects</a>
+  </nav>
+  <div class="sidebar-bottom"><a href="login.html" class="nav-item"><span>🚪</span> Log out</a></div>
+</aside>
+<div class="app-main">
+  <header class="app-topbar">
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    <div class="topbar-greeting"><h1>My Subjects</h1><p id="gradeSubtitle">Grade 5 — CBC Curriculum</p></div>
+    <div class="topbar-right">
+      <div class="token-display"><span>🪙</span><span id="tokenCount">340</span></div>
+      <div class="avatar-btn" id="avatarBtn">A</div>
+    </div>
+  </header>
+  <div class="app-content">
+
+    <!-- GRADE SWITCHER -->
+    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:18px 22px;margin-bottom:18px">
+      <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#9CA3AF;margin-bottom:14px">🎓 Switch Grade</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" id="gradeBands">
+        <!-- built by JS -->
+      </div>
+    </div>
+
+    <!-- GRADE BANNER -->
+    <div style="background:linear-gradient(135deg,#2D1B69,#6C3CE1);border-radius:14px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;color:#fff">
+      <div>
+        <div style="font-family:'Sora',sans-serif;font-size:1.2rem;font-weight:800" id="bannerGrade">Grade 5</div>
+        <div style="font-size:.8rem;opacity:.8;margin-top:2px" id="bannerStage">Upper Primary</div>
+      </div>
+      <div style="background:rgba(255,255,255,.2);padding:8px 16px;border-radius:20px;font-size:.85rem;font-weight:600" id="bannerCount">11 subjects</div>
+    </div>
+
+    <!-- SUBJECTS GRID -->
+    <div id="subjectsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px"></div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+<script src="js/app.js"></script>
+<script src="js/grades-data.js"></script>
+<script>
+var STAGES = {1:'Lower Primary',2:'Lower Primary',3:'Lower Primary',4:'Upper Primary',5:'Upper Primary',6:'Upper Primary',7:'Junior Secondary',8:'Junior Secondary',9:'Junior Secondary',10:'Senior Secondary',11:'Senior Secondary',12:'Senior Secondary'};
+var BANDS = [
+  {label:'Lower Primary', grades:[1,2,3]},
+  {label:'Upper Primary', grades:[4,5,6]},
+  {label:'Junior Secondary', grades:[7,8,9]},
+  {label:'Senior Secondary', grades:[10,11,12]}
+];
+var currentGrade = parseInt(sessionStorage.getItem('cbcGrade')||'5');
+
+function buildGradeBands() {
+  var html = '';
+  BANDS.forEach(function(b){
+    html += '<div>';
+    html += '<div style="font-size:.7rem;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">'+b.label+'</div>';
+    html += '<div style="display:flex;flex-direction:column;gap:5px">';
+    b.grades.forEach(function(g){
+      html += '<button id="gpill-'+g+'" onclick="switchGrade('+g+')" style="padding:8px 12px;border-radius:9px;border:1.5px solid #E5E7EB;background:#F9FAFB;font-size:.82rem;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit;transition:all .2s;text-align:left;width:100%">Grade '+g+'</button>';
+    });
+    html += '</div></div>';
+  });
+  document.getElementById('gradeBands').innerHTML = html;
+}
+
+function switchGrade(g) {
+  currentGrade = g;
+  sessionStorage.setItem('cbcGrade', g);
+  // Update pills
+  for(var i=1;i<=12;i++){
+    var p=document.getElementById('gpill-'+i);
+    if(p) p.style.cssText = i===g
+      ? 'padding:8px 12px;border-radius:9px;border:1.5px solid #6C3CE1;background:#6C3CE1;font-size:.82rem;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;transition:all .2s;text-align:left;width:100%'
+      : 'padding:8px 12px;border-radius:9px;border:1.5px solid #E5E7EB;background:#F9FAFB;font-size:.82rem;font-weight:600;color:#6B7280;cursor:pointer;font-family:inherit;transition:all .2s;text-align:left;width:100%';
+  }
+  document.getElementById('bannerGrade').textContent = 'Grade '+g;
+  document.getElementById('bannerStage').textContent = STAGES[g];
+  document.getElementById('gradeSubtitle').textContent = 'Grade '+g+' — CBC Curriculum';
+  var subjs = GRADE_SUBJECTS[g]||[];
+  document.getElementById('bannerCount').textContent = subjs.length+' subjects';
+  renderSubjects(subjs, g);
+}
+
+var GRAD_COLORS = {
+  'g1':'#6C3CE1','g2':'#0EA5A0','g3':'#EF4444','g4':'#F59E0B','g5':'#3B82F6',
+  'g6':'#10B981','g7':'#EC4899','g8':'#84CC16','g9':'#D97706','g10':'#6366F1',
+  'g11':'#F43F5E','g12':'#0EA5E9','g13':'#8B5CF6','g14':'#F97316'
+};
+
+function renderSubjects(list, grade) {
+  var grid = document.getElementById('subjectsGrid');
+  if(!list.length){ grid.innerHTML='<p style="color:#6B7280;grid-column:span 3;text-align:center;padding:40px">No subjects found for this grade.</p>'; return; }
+  grid.innerHTML = list.map(function(s){
+    var c = GRAD_COLORS[s.col]||'#6C3CE1';
+    var tags = s.tags.map(function(t){ return '<span style="background:#F5F3FF;color:#6C3CE1;font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:10px">'+t+'</span>'; }).join('');
+    return '<a href="lesson-viewer.html?grade='+grade+'&subject='+encodeURIComponent(s.name)+'" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E5E7EB;transition:all .25s;cursor:pointer;display:block;color:inherit;text-decoration:none" onmouseover="this.style.transform=\'translateY(-4px)\';this.style.boxShadow=\'0 8px 30px rgba(108,60,225,.14)\'" onmouseout="this.style.transform=\'\';this.style.boxShadow=\'\'">'
+      +'<div class="'+s.col+'-grad" style="padding:20px 16px;display:flex;align-items:center;justify-content:space-between">'
+      +'<span style="font-size:1.9rem">'+s.emoji+'</span>'
+      +'<span style="font-family:Sora,sans-serif;font-size:1.2rem;font-weight:800;color:rgba(255,255,255,.95)">'+s.pct+'%</span>'
+      +'</div>'
+      +'<div style="padding:14px 16px 16px">'
+      +'<div style="font-size:.88rem;font-weight:700;color:#2D1B69;margin-bottom:6px">'+s.name+'</div>'
+      +'<div style="height:5px;background:#E5E7EB;border-radius:3px;overflow:hidden;margin-bottom:6px"><div style="height:100%;width:'+s.pct+'%;background:'+c+';border-radius:3px"></div></div>'
+      +'<div style="font-size:.74rem;color:#6B7280;margin-bottom:8px">'+s.done+' of '+s.total+' topics done</div>'
+      +'<div style="display:flex;gap:5px;flex-wrap:wrap">'+tags+'</div>'
+      +'</div></a>';
+  }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  buildGradeBands();
+  switchGrade(currentGrade);
+});
+</script>
+<style>
+.g1-grad{background:linear-gradient(135deg,#6C3CE1,#2D1B69)}
+.g2-grad{background:linear-gradient(135deg,#0EA5A0,#065F46)}
+.g3-grad{background:linear-gradient(135deg,#EF4444,#991B1B)}
+.g4-grad{background:linear-gradient(135deg,#F59E0B,#92400E)}
+.g5-grad{background:linear-gradient(135deg,#3B82F6,#1E3A8A)}
+.g6-grad{background:linear-gradient(135deg,#10B981,#065F46)}
+.g7-grad{background:linear-gradient(135deg,#EC4899,#831843)}
+.g8-grad{background:linear-gradient(135deg,#84CC16,#365314)}
+.g9-grad{background:linear-gradient(135deg,#D97706,#78350F)}
+.g10-grad{background:linear-gradient(135deg,#6366F1,#312E81)}
+.g11-grad{background:linear-gradient(135deg,#F43F5E,#881337)}
+.g12-grad{background:linear-gradient(135deg,#0EA5E9,#0C4A6E)}
+.g13-grad{background:linear-gradient(135deg,#8B5CF6,#4C1D95)}
+.g14-grad{background:linear-gradient(135deg,#F97316,#7C2D12)}
+@media(max-width:900px){#subjectsGrid{grid-template-columns:repeat(2,1fr)!important}#gradeBands{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:560px){#subjectsGrid{grid-template-columns:1fr 1fr!important}}
+</style>
+</body>
+</html>

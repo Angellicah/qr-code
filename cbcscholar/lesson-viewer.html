@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lesson — CBC Scholar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/app.css"/>
+  <style>
+    .lesson-wrap{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+    .topic-panel{background:#fff;border-radius:14px;border:1px solid #E5E7EB;overflow:hidden;position:sticky;top:86px}
+    .tp-head{padding:14px 16px;border-bottom:1px solid #E5E7EB;background:#F9FAFB}
+    .tp-emoji{font-size:1.5rem;margin-bottom:3px}
+    .tp-name{font-size:.88rem;font-weight:700;color:#2D1B69}
+    .tp-badge{display:inline-block;background:#EDE9FD;color:#6C3CE1;font-size:.68rem;font-weight:700;padding:2px 10px;border-radius:20px;margin-top:4px}
+    .tp-list{padding:8px;max-height:420px;overflow-y:auto}
+    .tp-item{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:.8rem;color:#6B7280;border:none;background:none;width:100%;text-align:left;font-family:inherit;line-height:1.4;transition:all .15s}
+    .tp-item:hover{background:#F5F3FF;color:#6C3CE1}
+    .tp-item.active{background:#6C3CE1;color:#fff;font-weight:600}
+    .tp-item.done-topic{color:#059669}
+    .tp-item.done-topic.active{background:#6C3CE1;color:#fff}
+    .tp-nav{display:flex;gap:7px;padding:10px;border-top:1px solid #E5E7EB}
+    .tp-nav-btn{flex:1;padding:8px;border-radius:8px;border:1.5px solid #E5E7EB;background:#F9FAFB;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;color:#6B7280;transition:all .2s}
+    .tp-nav-btn:hover:not(:disabled){border-color:#6C3CE1;color:#6C3CE1;background:#F5F3FF}
+    .tp-nav-btn:disabled{opacity:.3;cursor:not-allowed}
+    .tp-nav-btn.tp-next{background:#6C3CE1;color:#fff;border-color:#6C3CE1}
+    .tp-nav-btn.tp-next:hover:not(:disabled){background:#2D1B69}
+    /* Content panel */
+    .content-panel{min-width:0}
+    .audio-bar{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:10px 16px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .audio-btn{background:#10B981;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit}
+    .audio-btn:hover{background:#059669}
+    .audio-stop{background:#EF4444;color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:.76rem;cursor:pointer;font-family:inherit}
+    .notes-box{background:#fff;border-radius:14px;padding:28px;border:1px solid #E5E7EB;margin-bottom:18px;line-height:1.8}
+    .notes-box h2{font-family:'Sora',sans-serif;font-size:1.35rem;font-weight:800;color:#2D1B69;margin-bottom:14px}
+    .notes-box h3{font-size:.97rem;font-weight:700;color:#1F2937;margin:20px 0 8px}
+    .notes-box p,.notes-box li{font-size:.91rem;color:#374151;line-height:1.8}
+    .note-intro{background:#F5F3FF;border-left:4px solid #6C3CE1;padding:13px 16px;border-radius:0 10px 10px 0;font-size:.91rem;color:#374151;line-height:1.75;margin-bottom:18px}
+    .key-point{background:#FEF3C7;border:1px solid #FCD34D;border-radius:10px;padding:11px 15px;font-size:.86rem;color:#92400E;margin:16px 0}
+    .summary-box{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:16px;margin-top:20px}
+    .summary-box h4{font-size:.9rem;font-weight:700;color:#065F46;margin-bottom:9px}
+    .summary-box ul{list-style:none;padding:0}
+    .summary-box li{font-size:.86rem;color:#374151;padding:3px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.6}
+    .summary-box li::before{content:'✓';color:#10B981;font-weight:700;flex-shrink:0}
+    .lesson-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .btn-prev-lesson{background:#fff;color:#6C3CE1;border:1.5px solid #6C3CE1;border-radius:11px;padding:11px 20px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+    .btn-prev-lesson:hover{background:#F5F3FF}
+    .btn-prev-lesson:disabled{opacity:.3;cursor:not-allowed}
+    .btn-done-lesson{background:#6C3CE1;color:#fff;border:none;border-radius:11px;padding:12px 22px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+    .btn-done-lesson:hover{background:#2D1B69}
+    .btn-next-lesson{background:#10B981;color:#fff;border:none;border-radius:11px;padding:12px 22px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s}
+    .btn-next-lesson:hover{background:#059669}
+    .btn-next-lesson:disabled{opacity:.3;cursor:not-allowed}
+    .btn-ai-lesson{background:#F0FDF4;color:#059669;border:1.5px solid #BBF7D0;border-radius:11px;padding:11px 18px;font-size:.88rem;font-weight:600;display:inline-block;transition:all .2s}
+    .btn-ai-lesson:hover{background:#DCFCE7}
+    /* Modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:500;padding:20px}
+    .modal-box{background:#fff;border-radius:22px;padding:36px 32px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+    .modal-emoji{font-size:3.2rem;margin-bottom:14px}
+    .modal-box h2{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:#2D1B69;margin-bottom:10px}
+    .modal-box p{font-size:.9rem;color:#6B7280;margin-bottom:14px}
+    .modal-tokens{background:#FEF3C7;border:1px solid #FCD34D;border-radius:10px;padding:10px;font-size:.88rem;font-weight:700;color:#92400E;margin-bottom:22px}
+    .modal-actions{display:flex;flex-direction:column;gap:9px}
+    @media(max-width:768px){.lesson-wrap{grid-template-columns:1fr}.topic-panel{position:static}}
+  </style>
+</head>
+<body class="app-body">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><a href="index.html"><span>📚</span><span class="logo-text">CBC<strong>Scholar</strong></span></a></div>
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="nav-item"><span>🏠</span> Dashboard</a>
+    <a href="subjects.html" class="nav-item active"><span>📘</span> Subjects</a>
+    <a href="quiz.html" class="nav-item"><span>🎯</span> Quizzes</a>
+    <a href="ai-tutor.html" class="nav-item"><span>🤖</span> AI Tutor</a>
+    <a href="progress.html" class="nav-item"><span>📊</span> Progress</a>
+    <a href="projects.html" class="nav-item"><span>🛠️</span> Projects</a>
+  </nav>
+  <div class="sidebar-bottom"><a href="login.html" class="nav-item"><span>🚪</span> Log out</a></div>
+</aside>
+<div class="app-main">
+  <header class="app-topbar">
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    <div class="topbar-greeting">
+      <h1 id="pageTitle">Loading...</h1>
+      <p id="pageSubtitle">CBC Curriculum</p>
+    </div>
+    <div class="topbar-right">
+      <div class="token-display"><span>🪙</span><span id="tokenCount">340</span></div>
+      <div class="avatar-btn">A</div>
+    </div>
+  </header>
+  <div class="app-content">
+    <div class="lesson-wrap">
+
+      <!-- LEFT: TOPIC LIST -->
+      <div class="topic-panel">
+        <div class="tp-head">
+          <div class="tp-emoji" id="subEmoji">📘</div>
+          <div class="tp-name" id="subName">Subject</div>
+          <span class="tp-badge" id="subGrade">Grade 5</span>
+        </div>
+        <div class="tp-list" id="topicList"></div>
+        <div class="tp-nav">
+          <button class="tp-nav-btn" id="prevTpBtn" onclick="goTopic(currentIdx-1)">← Prev</button>
+          <button class="tp-nav-btn tp-next" id="nextTpBtn" onclick="goTopic(currentIdx+1)">Next →</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: LESSON CONTENT -->
+      <div class="content-panel">
+        <div class="audio-bar">
+          <button class="audio-btn" id="audioBtn" onclick="toggleAudio()">🔊 Listen to notes</button>
+          <div id="audioInfo" style="display:none;align-items:center;gap:10px">
+            <span style="font-size:.84rem;color:#059669;font-weight:500">▶ Playing...</span>
+            <button class="audio-stop" onclick="stopAudio()">⏹ Stop</button>
+          </div>
+        </div>
+        <div class="notes-box" id="notesBox"><p>Loading...</p></div>
+        <div class="lesson-nav">
+          <button class="btn-prev-lesson" id="prevBtn" onclick="goTopic(currentIdx-1)">← Previous</button>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <a href="ai-tutor.html" class="btn-ai-lesson">🤖 Ask AI Tutor</a>
+            <button class="btn-done-lesson" onclick="markDone()">✅ Mark done (+50 🪙)</button>
+            <button class="btn-next-lesson" id="nextBtn" onclick="goTopic(currentIdx+1)">Next topic →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- DONE MODAL -->
+<div class="modal-overlay" id="doneModal" style="display:none" onclick="if(event.target===this)closeDoneModal()">
+  <div class="modal-box">
+    <div class="modal-emoji">🎉</div>
+    <h2>Topic Complete!</h2>
+    <p id="doneText">Amazing work!</p>
+    <div class="modal-tokens">+50 🪙 tokens added!</div>
+    <div class="modal-actions">
+      <button class="btn-done-lesson" onclick="goTopic(currentIdx+1);closeDoneModal()">Next topic →</button>
+      <button class="btn-ai-lesson" style="display:block;text-align:center" onclick="window.location.href='quiz.html'">Take a quiz 🎯</button>
+      <button class="btn-prev-lesson" onclick="closeDoneModal()">Stay here</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/app.js"></script>
+<script src="js/grades-data.js"></script>
+<script src="js/topics-g1-g3.js"></script>
+<script src="js/topics-g4-g6.js"></script>
+<script src="js/topics-g7-g12.js"></script>
+<script>
+var currentGrade = 5;
+var currentSubject = '';
+var currentIdx = 0;
+var topics = [];
+var speaking = false;
+
+document.addEventListener('DOMContentLoaded', function(){
+  var p = new URLSearchParams(window.location.search);
+  currentGrade = parseInt(p.get('grade') || sessionStorage.getItem('cbcGrade') || 5);
+  currentSubject = decodeURIComponent(p.get('subject') || 'Mathematics');
+  topics = getTopics(currentGrade, currentSubject);
+  currentIdx = parseInt(sessionStorage.getItem('tp_'+currentGrade+'_'+currentSubject) || 0);
+  if(currentIdx >= topics.length) currentIdx = 0;
+
+  document.getElementById('pageTitle').textContent = currentSubject;
+  document.getElementById('pageSubtitle').textContent = 'Grade '+currentGrade+' · CBC Curriculum';
+  document.getElementById('subGrade').textContent = 'Grade '+currentGrade;
+  document.getElementById('subName').textContent = currentSubject;
+
+  // Find emoji from GRADE_SUBJECTS
+  var subList = GRADE_SUBJECTS[currentGrade] || [];
+  var found = subList.find(function(s){ return s.name === currentSubject; });
+  document.getElementById('subEmoji').textContent = found ? found.emoji : '📘';
+
+  renderTopicList();
+  loadTopic(currentIdx);
+});
+
+function getTopics(grade, subject) {
+  // Try grade-specific first, then fallback
+  if(typeof CBC_TOPICS !== 'undefined' && CBC_TOPICS[grade] && CBC_TOPICS[grade][subject]) return CBC_TOPICS[grade][subject];
+  if(typeof CBC_TOPICS !== 'undefined' && CBC_TOPICS['default'] && CBC_TOPICS['default'][subject]) return CBC_TOPICS['default'][subject];
+  return [{title:'Introduction to '+subject, content:'<h2>📘 '+subject+'</h2><div class="note-intro">Welcome to '+subject+' for Grade '+grade+'! Full notes are being added by our curriculum team.</div><p style="font-size:.91rem;color:#374151;margin:16px 0">While we prepare content, you can:<br><br>🤖 Ask the <strong>AI Tutor</strong> any question about this subject<br>🎯 Take a <strong>Quiz</strong> to test your knowledge<br>🛠️ Check the <strong>Projects</strong> section for hands-on activities</p><div class="key-point">💡 Type your question into the AI Tutor — it knows the full CBC curriculum for '+subject+' Grade '+grade+'!</div>'}];
+}
+
+function renderTopicList(){
+  var doneList = JSON.parse(sessionStorage.getItem('done_'+currentGrade+'_'+currentSubject) || '[]');
+  document.getElementById('topicList').innerHTML = topics.map(function(t,i){
+    var isDone = doneList.indexOf(i) !== -1;
+    var cls = 'tp-item'+(i===currentIdx?' active':'')+(isDone?' done-topic':'');
+    var icon = i===currentIdx ? '📖' : (isDone ? '✅' : '○');
+    return '<button class="'+cls+'" onclick="goTopic('+i+')">'
+      +'<span style="flex-shrink:0;width:18px">'+icon+'</span>'
+      +(i+1)+'. '+t.title+'</button>';
+  }).join('');
+  document.getElementById('prevTpBtn').disabled = currentIdx === 0;
+  document.getElementById('nextTpBtn').disabled = currentIdx === topics.length-1;
+}
+
+function goTopic(idx){
+  if(idx < 0 || idx >= topics.length) return;
+  stopAudio();
+  currentIdx = idx;
+  sessionStorage.setItem('tp_'+currentGrade+'_'+currentSubject, idx);
+  renderTopicList();
+  loadTopic(idx);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function loadTopic(idx){
+  var t = topics[idx];
+  if(!t) return;
+  document.getElementById('notesBox').innerHTML = t.content;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').disabled = idx === topics.length-1;
+}
+
+function markDone(){
+  var doneList = JSON.parse(sessionStorage.getItem('done_'+currentGrade+'_'+currentSubject) || '[]');
+  if(doneList.indexOf(currentIdx) === -1){ doneList.push(currentIdx); sessionStorage.setItem('done_'+currentGrade+'_'+currentSubject, JSON.stringify(doneList)); }
+  if(typeof addTokens === 'function') addTokens(50);
+  document.getElementById('doneText').textContent = 'You finished "'+topics[currentIdx].title+'" in '+currentSubject+'! Keep going! 🌟';
+  document.getElementById('doneModal').style.display = 'flex';
+  renderTopicList();
+}
+function closeDoneModal(){ document.getElementById('doneModal').style.display = 'none'; }
+
+function toggleAudio(){
+  if(speaking){ stopAudio(); return; }
+  var text = document.getElementById('notesBox').innerText;
+  if(!text || !window.speechSynthesis) return;
+  var utt = new SpeechSynthesisUtterance(text);
+  utt.rate = 0.88; utt.pitch = 1.05; utt.lang = 'en-KE';
+  var voices = speechSynthesis.getVoices();
+  var v = voices.find(function(v){ return v.lang && v.lang.startsWith('en'); });
+  if(v) utt.voice = v;
+  utt.onstart = function(){ speaking=true; document.getElementById('audioBtn').style.display='none'; document.getElementById('audioInfo').style.display='flex'; };
+  utt.onend = utt.onerror = stopAudio;
+  speechSynthesis.speak(utt);
+}
+function stopAudio(){ speechSynthesis.cancel(); speaking=false; var b=document.getElementById('audioBtn'); var i=document.getElementById('audioInfo'); if(b)b.style.display='inline-block'; if(i)i.style.display='none'; }
+</script>
+</body>
+</html>

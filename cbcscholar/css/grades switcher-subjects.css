@@ -1,0 +1,135 @@
+/* ============================================
+   GRADE SWITCHER & SUBJECTS — Extra Styles
+   ============================================ */
+
+/* Grade Switcher Box */
+.grade-switcher-box {
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.gsb-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9CA3AF;
+  margin-bottom: 16px;
+}
+.gsb-bands {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.gsb-band-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6B7280;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.gsb-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gsb-pill {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #E5E7EB;
+  background: #F9FAFB;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6B7280;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+  text-align: left;
+}
+.gsb-pill:hover { border-color: #6C3CE1; color: #6C3CE1; background: #F5F3FF; }
+.gsb-pill.active { background: #6C3CE1; border-color: #6C3CE1; color: #fff; font-weight: 700; }
+.gsb-pill.locked { opacity: 0.4; cursor: not-allowed; }
+.gsb-pill.completed { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+
+/* Grade Info Banner */
+.grade-info-banner {
+  background: linear-gradient(135deg, #2D1B69, #6C3CE1);
+  border-radius: 14px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  color: #fff;
+}
+.gib-grade { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; }
+.gib-stage { font-size: 0.8rem; opacity: 0.8; margin-top: 2px; }
+.gib-right { background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+
+/* Subjects Grid */
+.subjects-app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.subject-app-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #E5E7EB;
+  transition: all 0.25s;
+  cursor: pointer;
+  color: inherit;
+  display: block;
+}
+.subject-app-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(108,60,225,0.15); }
+.sac-header { padding: 22px 18px; display: flex; align-items: center; justify-content: space-between; }
+.sac-emoji { font-size: 2rem; }
+.sac-pct { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: rgba(255,255,255,0.95); }
+.sac-body { padding: 14px 18px 18px; }
+.sac-title { font-size: 0.9rem; font-weight: 700; color: #2D1B69; margin-bottom: 6px; }
+.sac-bar { height: 6px; background: #E5E7EB; border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
+.sac-fill { height: 100%; border-radius: 3px; transition: width 0.6s; }
+.sac-meta { font-size: 0.75rem; color: #6B7280; margin-bottom: 10px; }
+.sac-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.sac-tag { background: #F5F3FF; color: #6C3CE1; font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+
+/* Gradient headers */
+.grad-purple { background: linear-gradient(135deg,#6C3CE1,#2D1B69); }
+.grad-teal   { background: linear-gradient(135deg,#0EA5A0,#065F46); }
+.grad-coral  { background: linear-gradient(135deg,#EF4444,#991B1B); }
+.grad-amber  { background: linear-gradient(135deg,#F59E0B,#92400E); }
+.grad-blue   { background: linear-gradient(135deg,#3B82F6,#1E3A8A); }
+.grad-green  { background: linear-gradient(135deg,#10B981,#065F46); }
+.grad-pink   { background: linear-gradient(135deg,#EC4899,#831843); }
+.grad-lime   { background: linear-gradient(135deg,#84CC16,#365314); }
+.grad-earth  { background: linear-gradient(135deg,#D97706,#78350F); }
+.grad-indigo { background: linear-gradient(135deg,#6366F1,#312E81); }
+.grad-rose   { background: linear-gradient(135deg,#F43F5E,#881337); }
+.grad-sky    { background: linear-gradient(135deg,#0EA5E9,#0C4A6E); }
+.grad-orange { background: linear-gradient(135deg,#F97316,#7C2D12); }
+.grad-violet { background: linear-gradient(135deg,#8B5CF6,#4C1D95); }
+
+/* Lesson page */
+.lesson-layout { display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
+.topic-sidebar { background:#fff; border-radius:16px; padding:16px; border:1px solid #E5E7EB; align-self:start; position:sticky; top:96px; }
+.ts-header { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#9CA3AF; margin-bottom:12px; }
+.topic-list { display:flex; flex-direction:column; gap:4px; }
+.topic-item { display:flex; align-items:flex-start; gap:8px; padding:9px 10px; border-radius:10px; font-size:0.8rem; color:#6B7280; cursor:pointer; line-height:1.4; }
+.topic-item:hover { background:#F5F3FF; }
+.topic-item.done { color:#059669; }
+.topic-item.active { background:#EDE9FD; color:#6C3CE1; font-weight:600; }
+.topic-item.locked { opacity:0.45; cursor:not-allowed; }
+
+@media (max-width: 900px) {
+  .gsb-bands { grid-template-columns: repeat(2,1fr); }
+  .subjects-app-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 600px) {
+  .gsb-bands { grid-template-columns: 1fr 1fr; }
+  .subjects-app-grid { grid-template-columns: 1fr 1fr; }
+  .gsb-pill { font-size:0.75rem; padding:7px 10px; }
+}
